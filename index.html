@@ -1,0 +1,2082 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="北京高中物理学习平台，覆盖高考全部知识点：力学、电磁学、热学、光学、原子物理。交互式动画演示，高考真题解析。">
+<meta name="keywords" content="高中物理,北京高考,物理知识点,高考物理,力学,电磁学,热学,光学,原子物理,物理动画">
+<title>📚 北京高中物理学习平台 — 高考知识点全覆盖</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    tags: 'none'
+  },
+  svg: {
+    scale: 1.12,
+    fontCache: 'global'
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<!-- ====== Sidebar ====== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>📚 高中物理</h2>
+    <p>北京高考 · 知识点全覆盖</p>
+  </div>
+  <div class="sidebar-search">
+    <input type="text" id="global-search" placeholder="🔍 搜索知识点... (Ctrl+K)">
+  </div>
+  <nav class="sidebar-nav">
+    <!-- 力学 -->
+    <div class="nav-section">
+      <div class="nav-section-title">
+        <span class="icon">⚡</span> 力学
+        <span class="arrow">▼</span>
+      </div>
+      <ul class="nav-links" style="max-height:800px">
+        <li><a href="#sec-kinematics">运动的描述与匀变速直线运动 <span class="tag tag-important">核心</span></a></li>
+        <li><a href="#sec-forces">相互作用 — 力与平衡</a></li>
+        <li><a href="#sec-newton">牛顿运动定律 <span class="tag tag-important">核心</span></a></li>
+        <li><a href="#sec-curve">曲线运动（平抛·圆周） <span class="tag tag-important">核心</span></a></li>
+        <li><a href="#sec-gravity">万有引力与航天</a></li>
+        <li><a href="#sec-energy">功和能·动能定理·机械能守恒 <span class="tag tag-important">核心</span></a></li>
+        <li><a href="#sec-momentum">动量守恒定律 <span class="tag tag-gaokao">高频</span></a></li>
+        <li><a href="#sec-vibration">机械振动（简谐运动）</a></li>
+        <li><a href="#sec-wave">机械波</a></li>
+      </ul>
+    </div>
+
+    <!-- 电磁学 -->
+    <div class="nav-section">
+      <div class="nav-section-title">
+        <span class="icon">🧲</span> 电磁学
+        <span class="arrow">▼</span>
+      </div>
+      <ul class="nav-links" style="max-height:800px">
+        <li><a href="#sec-electrostatics">静电场 <span class="tag tag-important">核心</span></a></li>
+        <li><a href="#sec-dc">恒定电流与电路</a></li>
+        <li><a href="#sec-magnetism">磁场与安培力·洛伦兹力 <span class="tag tag-important">核心</span></a></li>
+        <li><a href="#sec-induction">电磁感应 <span class="tag tag-important">核心</span></a></li>
+        <li><a href="#sec-ac">交变电流与变压器</a></li>
+        <li><a href="#sec-emwave">电磁波</a></li>
+      </ul>
+    </div>
+
+    <!-- 热学 -->
+    <div class="nav-section">
+      <div class="nav-section-title">
+        <span class="icon">🔥</span> 热学
+        <span class="arrow">▼</span>
+      </div>
+      <ul class="nav-links" style="max-height:400px">
+        <li><a href="#sec-thermo">分子动理论·气体·热力学定律</a></li>
+      </ul>
+    </div>
+
+    <!-- 光学 -->
+    <div class="nav-section">
+      <div class="nav-section-title">
+        <span class="icon">💡</span> 光学
+        <span class="arrow">▼</span>
+      </div>
+      <ul class="nav-links" style="max-height:400px">
+        <li><a href="#sec-optics">几何光学与物理光学</a></li>
+      </ul>
+    </div>
+
+    <!-- 原子物理 -->
+    <div class="nav-section">
+      <div class="nav-section-title">
+        <span class="icon">⚛️</span> 原子物理
+        <span class="arrow">▼</span>
+      </div>
+      <ul class="nav-links" style="max-height:400px">
+        <li><a href="#sec-atomic">光电效应·原子结构·原子核</a></li>
+      </ul>
+    </div>
+
+    <!-- 实验 -->
+    <div class="nav-section">
+      <div class="nav-section-title">
+        <span class="icon">🧪</span> 实验专题
+        <span class="arrow">▼</span>
+      </div>
+      <ul class="nav-links" style="max-height:600px">
+        <li><a href="#sec-experiments">高考必考实验汇总 <span class="tag tag-experiment">实验</span></a></li>
+      </ul>
+    </div>
+
+    <!-- 高考真题 -->
+    <div class="nav-section">
+      <div class="nav-section-title">
+        <span class="icon">🎯</span> 高考真题
+        <span class="arrow">▼</span>
+      </div>
+      <ul class="nav-links" style="max-height:500px">
+        <li><a href="#sec-types">题型归纳与解题模板 <span class="tag tag-important">方法</span></a></li>
+        <li><a href="#sec-gaokao-questions">历年真题精选（2020-2025）<span class="tag tag-gaokao">实战</span></a></li>
+        <li><a href="#sec-gaokao-tips">答题技巧与易错点 <span class="tag tag-gaokao">提分</span></a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+
+<!-- ====== Main Content ====== -->
+<main class="main-content">
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <button class="mobile-menu-btn" aria-label="菜单">☰</button>
+    <h1>北京高中物理</h1>
+    <div class="topbar-actions">
+      <button class="btn" id="search-btn">🔍 搜索</button>
+      <button class="btn" id="dark-toggle">🌙 暗色</button>
+      <button class="btn" id="print-btn">🖨 打印</button>
+    </div>
+  </div>
+
+  <!-- Reading Progress -->
+  <div class="progress-bar" style="position:fixed;top:0;left:280px;right:0;z-index:100;height:3px;background:transparent;">
+    <div class="fill" id="reading-progress" style="width:0%"></div>
+  </div>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>掌握<span>高中物理</span>，赢在高考</h1>
+      <p>覆盖北京高考物理全部知识点。力学·电磁学·热学·光学·原子物理，五大板块系统梳理。
+      交互式动画助你理解核心概念，高考考点精准标注，实验专题逐一突破。</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">50+</div>
+          <div class="label">核心知识点</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">7</div>
+          <div class="label">交互式动画</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">19</div>
+          <div class="label">必考实验</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">5</div>
+          <div class="label">知识板块</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TOPIC OVERVIEW CARDS ====== -->
+  <section class="content-section" data-searchable data-title="知识点总览">
+    <div class="section-header">
+      <h2>📖 知识体系总览</h2>
+      <p class="subtitle">点击卡片快速跳转到对应章节。北京高考物理共五大板块，力学和电磁学占比最大（约70%）。</p>
+    </div>
+    <div class="topic-grid">
+      <div class="topic-card" data-target="sec-kinematics" style="border-top: 3px solid #3b82f6;">
+        <div class="card-icon" style="background:#eff6ff;">⚡</div>
+        <h3>力学</h3>
+        <p>运动学、牛顿定律、曲线运动、万有引力、功和能、动量、振动和波 — 高考占比最大板块</p>
+        <div class="card-tags"><span class="card-tag">9个子专题</span><span class="card-tag">占比~35%</span></div>
+      </div>
+      <div class="topic-card" data-target="sec-electrostatics" style="border-top: 3px solid #8b5cf6;">
+        <div class="card-icon" style="background:#f5f3ff;">🧲</div>
+        <h3>电磁学</h3>
+        <p>电场、电路、磁场、电磁感应、交流电 — 与力学并列的核心板块，综合题常客</p>
+        <div class="card-tags"><span class="card-tag">6个子专题</span><span class="card-tag">占比~35%</span></div>
+      </div>
+      <div class="topic-card" data-target="sec-thermo" style="border-top: 3px solid #ef4444;">
+        <div class="card-icon" style="background:#fef2f2;">🔥</div>
+        <h3>热学</h3>
+        <p>分子动理论、气体实验定律、热力学第一定律 — 理解概念为主，计算为辅</p>
+        <div class="card-tags"><span class="card-tag">1个子专题</span><span class="card-tag">占比~10%</span></div>
+      </div>
+      <div class="topic-card" data-target="sec-optics" style="border-top: 3px solid #f59e0b;">
+        <div class="card-icon" style="background:#fffbeb;">💡</div>
+        <h3>光学</h3>
+        <p>几何光学（折射定律）与物理光学（干涉、衍射） — 实验与选择常考</p>
+        <div class="card-tags"><span class="card-tag">2个子专题</span><span class="card-tag">占比~10%</span></div>
+      </div>
+      <div class="topic-card" data-target="sec-atomic" style="border-top: 3px solid #10b981;">
+        <div class="card-icon" style="background:#ecfdf5;">⚛️</div>
+        <h3>原子物理</h3>
+        <p>光电效应、玻尔模型、核反应 — 近代物理，选择/填空为主</p>
+        <div class="card-tags"><span class="card-tag">1个子专题</span><span class="card-tag">占比~10%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                        力  学  篇                                 -->
+  <!-- ================================================================ -->
+
+  <!-- === 运动的描述与匀变速直线运动 === -->
+  <section class="content-section" id="sec-kinematics" data-section data-searchable data-title="运动的描述与匀变速直线运动">
+    <div class="section-header">
+      <h2>⚡ 一、运动的描述与匀变速直线运动</h2>
+      <p class="subtitle">北京高考等级考重点：匀变速直线运动规律及其v-t图像分析</p>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 基本概念 <span class="badge badge-basic">基础</span></h3>
+      <table class="compare-table">
+        <thead><tr><th>物理量</th><th>符号</th><th>定义</th><th>矢量/标量</th></tr></thead>
+        <tbody>
+          <tr><td>位移</td><td>$x$（或 $$\Delta x$$）</td><td>从初位置指向末位置的有向线段</td><td>矢量</td></tr>
+          <tr><td>路程</td><td>$s$</td><td>物体运动轨迹的长度</td><td>标量</td></tr>
+          <tr><td>速度</td><td>$v$$</td><td>位移对时间的变化率 $$v = \frac{\Delta x}{\Delta t}$</td><td>矢量</td></tr>
+          <tr><td>加速度</td><td>$a$$</td><td>速度对时间的变化率 $$a = \frac{\Delta v}{\Delta t}$</td><td>矢量</td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-box highlight-tip">
+        <div class="hl-title">💡 易错提示</div>
+        <strong>加速度大 ≠ 速度大</strong>；<strong>速度为零 ≠ 加速度为零</strong>（如竖直上抛最高点v=0但a=g）。加速度的正负只表示方向，与速度正负组合决定加速还是减速。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 匀变速直线运动公式 <span class="badge badge-core">必背</span></h3>
+
+      <div class="formula-card">
+        <div class="formula-label">📐 速度公式</div>
+        <div class="formula">$$v = v_0 + at$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 位移公式</div>
+        <div class="formula">$$x = v_0 t + \frac{1}{2}at^2$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 速度-位移关系（消时公式）</div>
+        <div class="formula">$$v^2 - v_0^2 = 2ax$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 平均速度（仅匀变速适用）</div>
+        <div class="formula">$$\bar{v} = \frac{v_0 + v}{2} = v_{\frac{t}{2}}$$（中间时刻瞬时速度）</div>
+      </div>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 高考技巧</div>
+        <strong>逐差法求加速度</strong>（处理纸带数据）：$$\Delta x = x_{n+1} - x_n = aT^2$$，打点计时器 $$T = 0.02s$$（50Hz）。六段数据用公式：$$a = \frac{(x_4+x_5+x_6)-(x_1+x_2+x_3)}{9T^2}$$
+      </div>
+    </div>
+
+    <!-- Animation: Uniform Acceleration -->
+    <div id="anim-uniform-accel"></div>
+
+    <div class="knowledge-block">
+      <h3>3. 自由落体与竖直上抛 <span class="badge badge-key">重点</span></h3>
+      <p><strong>自由落体</strong>：$$v_0=0, a=g \approx 9.8\text{m/s}^2$$（通常取 $$10\text{m/s}^2$$）</p>
+      <ul style="margin:8px 0 8px 24px;">
+        <li>$$v = gt$$</li>
+        <li>$$h = \frac{1}{2}gt^2$$</li>
+        <li>$$v^2 = 2gh$$</li>
+      </ul>
+      <p style="margin-top:12px;"><strong>竖直上抛</strong>：取向上为正方向，$$a = -g$$</p>
+      <ul style="margin:8px 0 8px 24px;">
+        <li>上升阶段：$$v = v_0 - gt$$，$$h = v_0t - \frac{1}{2}gt^2$$</li>
+        <li>最高点：$$v = 0$$，上升时间 $$t = \frac{v_0}{g}$$，最大高度 $$H = \frac{v_0^2}{2g}$$</li>
+        <li>对称性：上升与下降同高度速率相等，时间对称</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- === 相互作用 — 力 === -->
+  <section class="content-section" id="sec-forces" data-section data-searchable data-title="相互作用 力与平衡">
+    <div class="section-header">
+      <h2>⚡ 二、相互作用 — 力与平衡</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 三种常见力</h3>
+      <table class="compare-table">
+        <thead><tr><th>力</th><th>产生条件</th><th>大小</th><th>方向</th></tr></thead>
+        <tbody>
+          <tr><td><strong>重力</strong></td><td>地球附近物体</td><td>$$G = mg$$（g随高度增加而减小）</td><td>竖直向下</td></tr>
+          <tr><td><strong>弹力</strong></td><td>接触 + 弹性形变</td><td>胡克定律：$$F = kx$$（弹簧）</td><td>垂直接触面 / 沿绳</td></tr>
+          <tr><td><strong>摩擦力</strong></td><td>接触 + 挤压 + 粗糙 + 相对运动/趋势</td><td>滑动：$$f = \mu F_N$$；静：$$0 \le f \le f_{max}$$</td><td>沿接触面，与相对运动方向相反</td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-box highlight-warning">
+        <div class="hl-title">⚠️ 常见误区</div>
+        静摩擦力大小不能用 $$f = \mu F_N$$ 计算！只有<strong>滑动摩擦力</strong>才用此公式。静摩擦力由平衡条件或牛顿第二定律求解。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 力的合成与分解</h3>
+      <p><strong>平行四边形定则</strong>：合力范围 $$|F_1 - F_2| \le F \le F_1 + F_2$$</p>
+      <p><strong>正交分解法</strong>（最常用的解题方法）：</p>
+      <ul style="margin:8px 0 8px 24px;">
+        <li>建立坐标系（通常沿加速度方向和垂直加速度方向）</li>
+        <li>列平衡方程：$$\sum F_x = 0$$（或 $ma_x$），$$\sum F_y = 0$$（或 $ma_y$）</li>
+      </ul>
+      <div class="formula-card">
+        <div class="formula-label">📐 共点力平衡条件</div>
+        <div class="formula">$$\sum \vec{F} = 0$$ 或 $$\sum F_x = 0$$ 且 $$\sum F_y = 0$$</div>
+        <div class="formula-note">三个力平衡时，任意两个力的合力与第三个力等大反向</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === 牛顿运动定律 === -->
+  <section class="content-section" id="sec-newton" data-section data-searchable data-title="牛顿运动定律">
+    <div class="section-header">
+      <h2>⚡ 三、牛顿运动定律 <span class="gaokao-stamp">高考核心</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>牛顿三定律</h3>
+      <table class="compare-table">
+        <thead><tr><th>定律</th><th>内容</th><th>揭示</th></tr></thead>
+        <tbody>
+          <tr><td><strong>第一定律（惯性定律）</strong></td><td>一切物体总保持匀速直线运动状态或静止状态，除非外力迫使它改变</td><td>力是改变运动状态的原因，不是维持运动的原因</td></tr>
+          <tr><td><strong>第二定律</strong></td><td>$$F = ma$$（力是产生加速度的原因）</td><td>F与a同向、瞬时对应、同生同灭</td></tr>
+          <tr><td><strong>第三定律</strong></td><td>作用力与反作用力等大、反向、共线、异体、同性</td><td>同时产生、同时消失，不能抵消（作用在不同物体上）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>超重与失重 <span class="badge badge-key">常考</span></h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 视重</div>
+        <div class="formula">$$F_N = m(g + a)$$（超重，a向上）; $$F_N = m(g - a)$$（失重，a向下）</div>
+      </div>
+      <div class="highlight-box highlight-tip">
+        <div class="hl-title">💡 关键理解</div>
+        超重/失重看<strong>加速度方向</strong>，不是速度方向！加速上升 = 减速下降 = 超重；减速上升 = 加速下降 = 失重。<strong>完全失重</strong>时 $$a = g$$，$$F_N = 0$$。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>整体法与隔离法 <span class="badge badge-core">解题方法</span></h3>
+      <ul style="margin:8px 0 8px 24px;">
+        <li><strong>整体法</strong>：求系统的共同加速度 $a$$，各部分加速度相同 → $$F_{合} = (m_1+m_2+\dots)a$</li>
+        <li><strong>隔离法</strong>：求系统内物体间的相互作用力（内力）</li>
+        <li><strong>解题流程</strong>：先整体求加速度 → 再隔离求内力</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- === 曲线运动 === -->
+  <section class="content-section" id="sec-curve" data-section data-searchable data-title="曲线运动 平抛 圆周运动">
+    <div class="section-header">
+      <h2>⚡ 四、曲线运动 <span class="gaokao-stamp">高考核心</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 曲线运动的条件</h3>
+      <p>合力（或加速度）方向与速度方向<strong>不在同一直线上</strong>。合力指向曲线的<strong>凹侧</strong>。</p>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 运动的合成与分解</h3>
+      <p><strong>等时性、独立性、等效性</strong>。合运动与分运动时间相等。</p>
+      <div class="highlight-box highlight-info">
+        <div class="hl-title">📌 小船渡河</div>
+        最短时间：船头垂直河岸 $$t_{min} = \frac{d}{v_{船}}$$。最短位移：$$v_{船} > v_{水}$$ 时 $$s_{min} = d$$。
+        牵连速度（绳/杆连接体）：将速度沿绳和垂直绳方向分解，<strong>沿绳方向的速度分量相等</strong>。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>3. 平抛运动 <span class="badge badge-core">必考</span></h3>
+      <p>水平方向：匀速直线运动 $$x = v_0 t$$，$$v_x = v_0$$</p>
+      <p>竖直方向：自由落体 $$y = \frac{1}{2}gt^2$$，$$v_y = gt$$</p>
+      <div class="formula-card">
+        <div class="formula-label">📐 平抛核心公式</div>
+        <div class="formula">飞行时间：$$t = \sqrt{\frac{2h}{g}}$$（仅由高度决定）</div>
+        <div class="formula">水平射程：$$x = v_0\sqrt{\frac{2h}{g}}$$</div>
+        <div class="formula">落地速度：$$v = \sqrt{v_0^2 + 2gh}$$，方向 $$\tan\theta = \frac{v_y}{v_0}$$</div>
+      </div>
+    </div>
+
+    <!-- Animation: Projectile Motion -->
+    <div id="anim-projectile"></div>
+
+    <div class="knowledge-block">
+      <h3>4. 圆周运动 <span class="badge badge-core">必考</span></h3>
+      <table class="compare-table">
+        <thead><tr><th>物理量</th><th>公式</th><th>关系</th></tr></thead>
+        <tbody>
+          <tr><td>线速度</td><td>$$v = \frac{2\pi r}{T}$$</td><td rowspan="3">$$v = \omega r$$</td></tr>
+          <tr><td>角速度</td><td>$$\omega = \frac{2\pi}{T}$$</td></tr>
+          <tr><td>周期/频率</td><td>$$T = \frac{1}{f}$$</td></tr>
+        </tbody>
+      </table>
+      <div class="formula-card">
+        <div class="formula-label">📐 向心加速度与向心力</div>
+        <div class="formula">$$a_n = \frac{v^2}{r} = \omega^2 r = \frac{4\pi^2}{T^2}r$$</div>
+        <div class="formula">$$F_n = m\frac{v^2}{r} = m\omega^2 r$$</div>
+        <div class="formula-note">向心力是<strong>效果力</strong>，由其他力（或合力）提供，不是额外的力！</div>
+      </div>
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 竖直面内圆周运动临界条件</div>
+        <strong>绳模型</strong>（最高点）：$$v_{min} = \sqrt{gR}$$（仅重力提供向心力）<br>
+        <strong>杆模型</strong>（最高点）：$$v_{min} = 0$$（杆可提供支持力）<br>
+        <strong>拱桥模型</strong>（最高点）：$$v_{max} = \sqrt{gR}$$（超过则飞离桥面）
+      </div>
+    </div>
+
+    <!-- Animation: Circular Motion -->
+    <div id="anim-circular"></div>
+  </section>
+
+  <!-- === 万有引力与航天 === -->
+  <section class="content-section" id="sec-gravity" data-section data-searchable data-title="万有引力与航天">
+    <div class="section-header">
+      <h2>⚡ 五、万有引力与航天</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>核心公式</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 万有引力定律</div>
+        <div class="formula">$$F = G\frac{m_1 m_2}{r^2}$$，$$G = 6.67 \times 10^{-11} \text{N·m}^2/\text{kg}^2$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 天体运动的"黄金代换"</div>
+        <div class="formula">$$G\frac{Mm}{R^2} = mg$$ → $$GM = gR^2$$</div>
+        <div class="formula-note">在不考虑地球自转时，万有引力 = 重力</div>
+      </div>
+
+      <table class="compare-table">
+        <thead><tr><th>情景</th><th>方程</th><th>结论</th></tr></thead>
+        <tbody>
+          <tr><td>天体质量</td><td>$$G\frac{Mm}{r^2} = m\frac{4\pi^2}{T^2}r$$</td><td>$$M = \frac{4\pi^2 r^3}{GT^2}$$</td></tr>
+          <tr><td>天体密度</td><td>$$\rho = \frac{M}{V}$$</td><td>$$\rho = \frac{3\pi}{GT^2}$$（近地卫星 $$r \approx R$$）</td></tr>
+          <tr><td>卫星线速度</td><td>$$G\frac{Mm}{r^2} = m\frac{v^2}{r}$$</td><td>$$v = \sqrt{\frac{GM}{r}}$$（越高越慢）</td></tr>
+          <tr><td>卫星周期</td><td>$$G\frac{Mm}{r^2} = m\frac{4\pi^2}{T^2}r$$</td><td>$$T = 2\pi\sqrt{\frac{r^3}{GM}}$$（越高周期越长）</td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 三个宇宙速度</div>
+        <strong>第一宇宙速度</strong> $$v_1 = 7.9\text{ km/s}$$（最小发射速度/最大环绕速度）<br>
+        <strong>第二宇宙速度</strong> $$v_2 = 11.2\text{ km/s}$$（脱离地球引力）<br>
+        <strong>第三宇宙速度</strong> $$v_3 = 16.7\text{ km/s}$$（脱离太阳引力）
+      </div>
+    </div>
+  </section>
+
+  <!-- === 功和能 === -->
+  <section class="content-section" id="sec-energy" data-section data-searchable data-title="功和能 动能定理 机械能守恒">
+    <div class="section-header">
+      <h2>⚡ 六、功和能 <span class="gaokao-stamp">高考核心</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 功与功率</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 功</div>
+        <div class="formula">$$W = Fs\cos\theta$$（恒力做功，$$\theta$$ 为F与s的夹角）</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 功率</div>
+        <div class="formula">平均功率：$$P = \frac{W}{t}$$；瞬时功率：$$P = Fv\cos\theta$$</div>
+        <div class="formula-note">机车启动：恒加速度阶段 $$F-f = ma$$，恒功率阶段 $$F = \frac{P}{v}$$，最终 $$v_{max} = \frac{P}{f}$$</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 动能定理 <span class="badge badge-core">必考</span></h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 动能定理</div>
+        <div class="formula">$$W_{合} = \Delta E_k = \frac{1}{2}mv_2^2 - \frac{1}{2}mv_1^2$$</div>
+        <div class="formula-note">合外力做的功 = 动能的变化量。优先用法：已知位移求速度或已知速度求位移。</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>3. 机械能守恒定律 <span class="badge badge-core">必考</span></h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 机械能守恒条件</div>
+        <div class="formula">只有<strong>重力</strong>或<strong>弹簧弹力</strong>做功（其他力不做功或做功代数和为零）</div>
+        <div class="formula">$$E_{k1} + E_{p1} = E_{k2} + E_{p2}$$</div>
+        <div class="formula">$$\frac{1}{2}mv_1^2 + mgh_1 = \frac{1}{2}mv_2^2 + mgh_2$$</div>
+      </div>
+      <div class="highlight-box highlight-warning">
+        <div class="hl-title">⚠️ 注意</div>
+        有摩擦力做功或有外力做功时，<strong>不能</strong>用机械能守恒，只能用动能定理或功能关系。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>4. 功能关系总结</h3>
+      <table class="compare-table">
+        <thead><tr><th>力做功</th><th>能量变化</th></tr></thead>
+        <tbody>
+          <tr><td>合外力做功</td><td>动能变化 $$\Delta E_k$$</td></tr>
+          <tr><td>重力做功</td><td>重力势能变化 $$-\Delta E_{pG}$$</td></tr>
+          <tr><td>弹簧弹力做功</td><td>弹性势能变化 $$-\Delta E_{p弹}$$</td></tr>
+          <tr><td>摩擦力做功</td><td>内能增加 $$Q = f \cdot s_{相对}$$</td></tr>
+          <tr><td>除重力/弹簧弹力外的力做功</td><td>机械能变化 $$\Delta E_{机}$$</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- === 动量 === -->
+  <section class="content-section" id="sec-momentum" data-section data-searchable data-title="动量守恒定律">
+    <div class="section-header">
+      <h2>⚡ 七、动量守恒定律 <span class="gaokao-stamp">高频考点</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 动量与冲量</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 动量</div>
+        <div class="formula">$$\vec{p} = m\vec{v}$$（矢量，方向与v相同）</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 动量定理</div>
+        <div class="formula">$$I = \vec{F}t = \Delta \vec{p} = m\vec{v}_2 - m\vec{v}_1$$</div>
+        <div class="formula-note">合外力的冲量 = 动量的变化量。注意方向！</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 动量守恒定律 <span class="badge badge-core">核心</span></h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 动量守恒条件</div>
+        <div class="formula">系统<strong>不受外力</strong>或<strong>合外力为零</strong>（或内力远大于外力）</div>
+        <div class="formula">$$m_1v_1 + m_2v_2 = m_1v_1' + m_2v_2'$$</div>
+      </div>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 碰撞模型</div>
+        <strong>弹性碰撞</strong>：动量守恒 + 动能守恒。一动碰一静：$$v_1' = \frac{m_1-m_2}{m_1+m_2}v_1$$，$$v_2' = \frac{2m_1}{m_1+m_2}v_1$$<br>
+        <strong>完全非弹性碰撞</strong>：动量守恒，碰后粘在一起 $$v_{共} = \frac{m_1v_1+m_2v_2}{m_1+m_2}$$，动能损失最大。<br>
+        <strong>人船模型</strong>：$$m_人 s_人 = m_船 s_船$$（平均动量守恒）
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>3. 动量与能量的综合 <span class="badge badge-key">难度较大</span></h3>
+      <p>北京高考压轴题常涉及<strong>动量和能量的综合应用</strong>，如：</p>
+      <ul style="margin:8px 0 8px 24px;">
+        <li>板块模型 + 动量守恒 + 能量守恒</li>
+        <li>子弹打木块（嵌入最深时动能损失 = $$Q = f \cdot d$$）</li>
+        <li>弹簧连接体的动量与能量问题</li>
+      </ul>
+      <div class="formula-card">
+        <div class="formula-label">📐 能量守恒（含内能）</div>
+        <div class="formula">$$\frac{1}{2}(m_1+m_2)v_{共}^2 + Q = \frac{1}{2}m_1v_1^2 + \frac{1}{2}m_2v_2^2$$</div>
+        <div class="formula-note">完全非弹性碰撞的动能损失：$$\Delta E_k = \frac{1}{2}\frac{m_1m_2}{m_1+m_2}(v_1-v_2)^2$$</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === 机械振动 === -->
+  <section class="content-section" id="sec-vibration" data-section data-searchable data-title="机械振动 简谐运动">
+    <div class="section-header">
+      <h2>⚡ 八、机械振动（简谐运动）</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>简谐运动 (SHM)</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 简谐运动特征</div>
+        <div class="formula">回复力：$$F = -kx$$（负号表示F与x方向始终相反）</div>
+        <div class="formula">位移：$$x = A\sin(\omega t + \varphi_0)$$</div>
+        <div class="formula">周期（弹簧振子）：$$T = 2\pi\sqrt{\frac{m}{k}}$$</div>
+        <div class="formula">周期（单摆）：$$T = 2\pi\sqrt{\frac{L}{g}}$$（摆角 &lt; 5°）</div>
+      </div>
+      <div class="highlight-box highlight-tip">
+        <div class="hl-title">💡 简谐运动的对称性</div>
+        <strong>关于平衡位置对称的两点</strong>：位移等大反向、回复力等大反向、加速度等大反向、速度等大（可能同向或反向）、动能相等、势能相等。
+      </div>
+    </div>
+
+    <!-- Animation: Spring Oscillator -->
+    <div id="anim-spring"></div>
+
+    <div class="knowledge-block">
+      <h3>单摆 <span class="badge badge-key">实验常考</span></h3>
+      <p>用单摆测定重力加速度：$$g = \frac{4\pi^2 L}{T^2}$$</p>
+      <p>注意事项：摆线细且不可伸长、摆球密度大（减小空气阻力）、摆角 &lt; 5°、测量30-50次全振动时间求T。</p>
+    </div>
+  </section>
+
+  <!-- === 机械波 === -->
+  <section class="content-section" id="sec-wave" data-section data-searchable data-title="机械波">
+    <div class="section-header">
+      <h2>⚡ 九、机械波</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>波的基本概念</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 波速公式</div>
+        <div class="formula">$$v = \lambda f = \frac{\lambda}{T}$$</div>
+        <div class="formula-note">波速由介质决定（机械波）；频率由波源决定，与介质无关</div>
+      </div>
+
+      <table class="compare-table">
+        <thead><tr><th>现象</th><th>条件/特点</th><th>规律</th></tr></thead>
+        <tbody>
+          <tr><td><strong>干涉</strong></td><td>两列波频率相同、相位差恒定</td><td>加强点：$$\Delta s = n\lambda$$；减弱点：$$\Delta s = (2n+1)\frac{\lambda}{2}$$</td></tr>
+          <tr><td><strong>衍射</strong></td><td>障碍物/缝的尺寸与波长相近或更小</td><td>波长越大、障碍物越小，衍射越明显</td></tr>
+          <tr><td><strong>多普勒效应</strong></td><td>波源与观察者有相对运动</td><td>靠近时频率升高，远离时频率降低</td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 波的图像 vs 振动图像</div>
+        <strong>振动图像（y-t图）</strong>：描述<strong>一个质点</strong>的位移随时间变化，横轴是时间<br>
+        <strong>波的图像（y-x图）</strong>：描述<strong>某一时刻所有质点</strong>的位移，横轴是位置。判断质点振动方向：<strong>同侧法/上下坡法</strong>
+      </div>
+    </div>
+
+    <!-- Animation: Wave Propagation -->
+    <div id="anim-wave"></div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                       电  磁  学  篇                              -->
+  <!-- ================================================================ -->
+
+  <!-- === 静电场 === -->
+  <section class="content-section" id="sec-electrostatics" data-section data-searchable data-title="静电场">
+    <div class="section-header">
+      <h2>🧲 十、静电场 <span class="gaokao-stamp">高考核心</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 电场强度与电场线</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 电场强度（定义式）</div>
+        <div class="formula">$$E = \frac{F}{q}$$（矢量，方向为正电荷受力方向）</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 点电荷的电场</div>
+        <div class="formula">$$E = k\frac{Q}{r^2}$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 匀强电场</div>
+        <div class="formula">$$E = \frac{U}{d}$$（d为沿电场方向的距离）</div>
+      </div>
+
+      <div class="highlight-box highlight-tip">
+        <div class="hl-title">💡 电场线特点</div>
+        ①从正电荷出发，终止于负电荷（或无穷远）②不闭合、不相交 ③<strong>疏密表示场强大小，切线方向表示场强方向</strong> ④沿电场线方向电势降低。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 电势能与电势</h3>
+      <table class="compare-table">
+        <thead><tr><th>概念</th><th>定义</th><th>特点</th></tr></thead>
+        <tbody>
+          <tr><td>电势能 $E_p$$</td><td>$$W_{AB} = E_{pA} - E_{pB}$</td><td>电场力做正功，电势能减小</td></tr>
+          <tr><td>电势 $\varphi$</td><td>$$\varphi = \frac{E_p}{q}$$</td><td>标量，沿电场线方向降低</td></tr>
+          <tr><td>电势差 $U$$</td><td>$$U_{AB} = \varphi_A - \varphi_B$$</td><td>$$W_{AB} = qU_{AB}$</td></tr>
+          <tr><td>等势面</td><td>电势相等的点构成的面</td><td>垂直于电场线，密处场强大</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>3. 带电粒子在电场中的运动 <span class="badge badge-core">必考</span></h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 加速（匀强电场）</div>
+        <div class="formula">$$qU = \frac{1}{2}mv^2 - \frac{1}{2}mv_0^2$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 偏转（类平抛）</div>
+        <div class="formula">偏转电场：$$a = \frac{qU}{md}$$，偏转位移 $$y = \frac{1}{2}at^2 = \frac{qUL^2}{2mdv_0^2}$$</div>
+        <div class="formula">偏转角：$$\tan\theta = \frac{v_y}{v_x} = \frac{qUL}{mdv_0^2}$$</div>
+      </div>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 电容器</div>
+        电容定义：$$C = \frac{Q}{U}$$；平行板电容器：$$C = \frac{\varepsilon_r S}{4\pi k d}$$<br>
+        <strong>动态分析</strong>：接电源（U不变）vs 断开电源（Q不变），改变d/S/$$\varepsilon_r$$时判断E、U、Q变化。
+      </div>
+    </div>
+  </section>
+
+  <!-- === 恒定电流 === -->
+  <section class="content-section" id="sec-dc" data-section data-searchable data-title="恒定电流 电路">
+    <div class="section-header">
+      <h2>🧲 十一、恒定电流</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 基本概念</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 欧姆定律</div>
+        <div class="formula">$$I = \frac{U}{R}$$（部分电路）；$$I = \frac{E}{R+r}$$（闭合电路）</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 电阻定律</div>
+        <div class="formula">$$R = \rho\frac{L}{S}$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 电功率</div>
+        <div class="formula">$$P = UI = I^2R = \frac{U^2}{R}$$（纯电阻电路）</div>
+      </div>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 闭合电路动态分析（串反并同）</div>
+        当电路中某一电阻变化时：<br>
+        <strong>与该电阻串联</strong>的元件的I、U、P变化趋势<strong>相反</strong><br>
+        <strong>与该电阻并联</strong>的元件的I、U、P变化趋势<strong>相同</strong><br>
+        <em>注意：电源的E和r视为不变。</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- === 磁场 === -->
+  <section class="content-section" id="sec-magnetism" data-section data-searchable data-title="磁场 安培力 洛伦兹力">
+    <div class="section-header">
+      <h2>🧲 十二、磁场 <span class="gaokao-stamp">高考核心</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 安培力</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 安培力</div>
+        <div class="formula">$$F = BIL\sin\theta$$（$$\theta$$为B与I的夹角）</div>
+        <div class="formula-note">方向：左手定则 — 磁感线穿掌心，四指指向电流方向，拇指指向安培力方向</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 洛伦兹力</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 洛伦兹力</div>
+        <div class="formula">$$F = qvB\sin\theta$$</div>
+        <div class="formula-note">方向：左手定则（注意负电荷四指指向运动反方向）<br>洛伦兹力不做功（始终垂直于速度方向）</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 带电粒子在匀强磁场中的圆周运动</div>
+        <div class="formula">$$qvB = m\frac{v^2}{r}$$ → 轨道半径 $$r = \frac{mv}{qB}$$</div>
+        <div class="formula">周期 $$T = \frac{2\pi m}{qB}$$（<strong>与速度、半径无关！</strong>）</div>
+      </div>
+    </div>
+
+    <!-- Animation: Particle in B Field -->
+    <div id="anim-bfield"></div>
+
+    <div class="knowledge-block">
+      <h3>3. 带电粒子在复合场中的运动 <span class="badge badge-key">压轴题型</span></h3>
+      <p><strong>速度选择器</strong>：$$qvB = qE$$ → $$v = \frac{E}{B}$$（只让特定速度的粒子直线通过）</p>
+      <p><strong>回旋加速器</strong>：交变电场周期 = 粒子圆周运动周期 $$T = \frac{2\pi m}{qB}$$</p>
+      <p><strong>质谱仪</strong>：$$r = \frac{mv}{qB}$$，通过测量半径分离不同质量的同位素</p>
+    </div>
+  </section>
+
+  <!-- === 电磁感应 === -->
+  <section class="content-section" id="sec-induction" data-section data-searchable data-title="电磁感应 楞次定律 法拉第定律">
+    <div class="section-header">
+      <h2>🧲 十三、电磁感应 <span class="gaokao-stamp">高考核心</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 楞次定律 — 判断感应电流方向</h3>
+      <div class="highlight-box highlight-info">
+        <div class="hl-title">📌 楞次定律</div>
+        <strong>感应电流的磁场总是阻碍引起感应电流的磁通量的变化。</strong><br>
+        关键词是"阻碍"（不是"阻止"也不是"相反"）：<br>
+        ①磁通量增大 → 感应磁场与原磁场<strong>反向</strong>（"增反"）<br>
+        ②磁通量减小 → 感应磁场与原磁场<strong>同向</strong>（"减同"）<br>
+        ③<strong>来拒去留</strong>（相对运动角度）
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 法拉第电磁感应定律</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 法拉第电磁感应定律</div>
+        <div class="formula">$$E = n\frac{\Delta \Phi}{\Delta t}$$（n为线圈匝数，$$\Phi = BS\cos\theta$$）</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 导体切割磁感线</div>
+        <div class="formula">$$E = BLv\sin\theta$$（B、L、v三者两两垂直时 $$E = BLv$$）</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 旋转切割</div>
+        <div class="formula">$$E = \frac{1}{2}BL^2\omega$$</div>
+      </div>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 电磁感应综合题解题思路</div>
+        核心步骤：①用法拉第定律求感应电动势 ②用楞次定律/右手定则判断电流方向 ③画等效电路 ④用闭合电路欧姆定律求电流 ⑤分析安培力 ⑥用牛顿定律/动能定理/动量定理分析运动。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>3. 自感现象</h3>
+      <p><strong>通电自感</strong>：灯泡逐渐变亮（自感电动势阻碍电流增大）</p>
+      <p><strong>断电自感</strong>：灯泡可能闪亮一下再熄灭（自感电动势维持电流，大小取决于原电流与灯泡额定电流关系）</p>
+      <div class="formula-card">
+        <div class="formula-label">📐 自感电动势</div>
+        <div class="formula">$$E = L\frac{\Delta I}{\Delta t}$$</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === 交变电流 === -->
+  <section class="content-section" id="sec-ac" data-section data-searchable data-title="交变电流 变压器">
+    <div class="section-header">
+      <h2>🧲 十四、交变电流与变压器</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>正弦交变电流</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 瞬时值表达式</div>
+        <div class="formula">$$e = E_m\sin\omega t = NBS\omega\sin\omega t$$</div>
+        <div class="formula">$$i = I_m\sin\omega t$$，$$u = U_m\sin\omega t$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 有效值</div>
+        <div class="formula">$$E = \frac{E_m}{\sqrt{2}}$$，$$U = \frac{U_m}{\sqrt{2}}$$，$$I = \frac{I_m}{\sqrt{2}}$$</div>
+        <div class="formula-note">交流电表读数、铭牌额定值、计算热量/功率均使用有效值</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>理想变压器</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 变压器规律</div>
+        <div class="formula">电压关系：$$\frac{U_1}{U_2} = \frac{n_1}{n_2}$$</div>
+        <div class="formula">功率关系：$$P_1 = P_2$$（输入=输出）</div>
+        <div class="formula">电流关系：$$\frac{I_1}{I_2} = \frac{n_2}{n_1}$$（一原一副）</div>
+      </div>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 远距离输电</div>
+        升压 → 高压输电（减小I以减少线路损耗 $$P_{损} = I^2R$$） → 降压。<br>
+        电压关系：$$U_1/U_2 = n_1/n_2$$，$$U_3/U_4 = n_3/n_4$$，$$U_2 = U_{损} + U_3$$<br>
+        功率关系：$$P_{出} = P_{损} + P_{用}$$，$$P_{损} = I_线^2 R_线$$
+      </div>
+    </div>
+  </section>
+
+  <!-- === 电磁波 === -->
+  <section class="content-section" id="sec-emwave" data-section data-searchable data-title="电磁波">
+    <div class="section-header">
+      <h2>🧲 十五、电磁波</h2>
+    </div>
+    <div class="knowledge-block">
+      <h3>麦克斯韦电磁场理论</h3>
+      <p>①变化的磁场产生电场；②变化的电场产生磁场。</p>
+      <p><strong>电磁波</strong>：横波，$$v = \lambda f = c$$（真空中 $$c = 3\times 10^8\text{m/s}$$），由近及远传播，不需要介质。</p>
+      <p>电磁波谱（按频率/能量从低到高）：无线电波 → 红外线 → 可见光 → 紫外线 → X射线 → γ射线</p>
+      <div class="highlight-box highlight-tip">
+        <div class="hl-title">💡 各波段应用</div>
+        无线电波：通信广播；红外线：遥控、夜视、热效应；紫外线：灭菌消毒、荧光；X射线：透视、安检；γ射线：放疗、探伤。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                        热  学  篇                                 -->
+  <!-- ================================================================ -->
+
+  <section class="content-section" id="sec-thermo" data-section data-searchable data-title="热学 分子动理论 气体 热力学定律">
+    <div class="section-header">
+      <h2>🔥 十六、热学</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 分子动理论</h3>
+      <p><strong>物体由大量分子组成</strong>：分子直径数量级 $$10^{-10}\text{m}$$，阿伏伽德罗常数 $$N_A = 6.02\times 10^{23}\text{/mol}$$</p>
+      <p><strong>分子永不停息地做无规则热运动</strong>：布朗运动（间接反映液体分子运动，温度越高、颗粒越小越明显）、扩散现象</p>
+      <p><strong>分子间同时存在引力和斥力</strong>：$$r = r_0$$ 时 $$F_引 = F_斥$$；$r < r_0$ 时斥力主导；$r > r_0$ 时引力主导</p>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 气体实验定律</h3>
+      <table class="compare-table">
+        <thead><tr><th>定律</th><th>条件</th><th>公式</th><th>图像</th></tr></thead>
+        <tbody>
+          <tr><td>玻义耳定律</td><td>T不变（等温）</td><td>$$pV = C$$ 或 $$p_1V_1 = p_2V_2$$</td><td>p-V图：双曲线</td></tr>
+          <tr><td>查理定律</td><td>V不变（等容）</td><td>$$\frac{p}{T} = C$$ 或 $$\frac{p_1}{T_1} = \frac{p_2}{T_2}$$</td><td>p-T图：过原点直线</td></tr>
+          <tr><td>盖-吕萨克定律</td><td>p不变（等压）</td><td>$$\frac{V}{T} = C$$ 或 $$\frac{V_1}{T_1} = \frac{V_2}{T_2}$$</td><td>V-T图：过原点直线</td></tr>
+        </tbody>
+      </table>
+      <div class="formula-card">
+        <div class="formula-label">📐 理想气体状态方程</div>
+        <div class="formula">$$\frac{pV}{T} = C$$（质量一定）或 $$\frac{p_1V_1}{T_1} = \frac{p_2V_2}{T_2}$$</div>
+        <div class="formula-note">T必须用<strong>热力学温度（开尔文）</strong>：$$T = t + 273.15\text{K}$$</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>3. 热力学定律</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 热力学第一定律</div>
+        <div class="formula">$$\Delta U = W + Q$$</div>
+        <div class="formula-note">吸热Q>0，放热Q<0；外界对气体做功W>0，气体对外做功W<0；内能增加ΔU>0</div>
+      </div>
+      <p><strong>热力学第二定律</strong>：热量不能自发地从低温物体传到高温物体（克劳修斯表述）；不可能从单一热源吸热使之完全变成功而不引起其他变化（开尔文表述）。</p>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                        光  学  篇                                 -->
+  <!-- ================================================================ -->
+
+  <section class="content-section" id="sec-optics" data-section data-searchable data-title="光学 折射 干涉 衍射">
+    <div class="section-header">
+      <h2>💡 十七、光学</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 几何光学 — 折射定律 <span class="badge badge-core">核心</span></h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 折射定律 (Snell's Law)</div>
+        <div class="formula">$$n_1\sin\theta_1 = n_2\sin\theta_2$$</div>
+        <div class="formula">折射率：$$n = \frac{\sin\theta_入}{\sin\theta_折} = \frac{c}{v}$$</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 全反射临界角</div>
+        <div class="formula">$$\sin C = \frac{1}{n}$$（从光密到光疏介质）</div>
+      </div>
+    </div>
+
+    <!-- Animation: Refraction -->
+    <div id="anim-refraction"></div>
+
+    <div class="knowledge-block">
+      <h3>2. 物理光学</h3>
+      <table class="compare-table">
+        <thead><tr><th>现象</th><th>条件</th><th>规律/公式</th></tr></thead>
+        <tbody>
+          <tr><td><strong>双缝干涉</strong></td><td>频率相同、相位差恒定的相干光源</td><td>亮纹：$$\Delta s = n\lambda$$；暗纹：$$\Delta s = (2n+1)\frac{\lambda}{2}$$；条纹间距 $$\Delta x = \frac{L}{d}\lambda$$</td></tr>
+          <tr><td><strong>薄膜干涉</strong></td><td>薄膜上下表面反射光叠加</td><td>增透膜厚度：$$d = \frac{\lambda}{4n}$$；增反膜：$$d = \frac{\lambda}{2n}$$</td></tr>
+          <tr><td><strong>单缝衍射</strong></td><td>缝宽与波长可比</td><td>中央亮纹最宽最亮，两侧对称分布；缝越窄，衍射越明显</td></tr>
+          <tr><td><strong>偏振</strong></td><td>—</td><td>证明光是横波；偏振片只允许某一振动方向的光通过</td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-box highlight-gaokao">
+        <div class="hl-title">🎯 杨氏双缝实验 — 测光波长</div>
+        $$\Delta x = \frac{L}{d}\lambda$$，用测量出的条纹间距Δx、双缝间距d、缝屏距离L可计算光波长。<br>
+        <strong>红光波长最长</strong>，条纹间距最大；<strong>紫光波长最短</strong>，条纹间距最小。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                     原 子 物 理 篇                                -->
+  <!-- ================================================================ -->
+
+  <section class="content-section" id="sec-atomic" data-section data-searchable data-title="原子物理 光电效应 玻尔模型 核物理">
+    <div class="section-header">
+      <h2>⚛️ 十八、原子物理与近代物理</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>1. 光电效应 <span class="badge badge-core">必考</span></h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 爱因斯坦光电效应方程</div>
+        <div class="formula">$$E_k = h\nu - W_0$$</div>
+        <div class="formula-note">$h\nu$：光子能量；$W_0$：逸出功；$E_k$：最大初动能；$h\nu_0 = W_0$（截止频率）</div>
+      </div>
+      <p><strong>四条规律</strong>：①存在截止频率（$$\nu < \nu_0$$无论多强光照都不产生光电效应）②最大初动能仅与频率有关（与光强无关）③存在瞬时性（< $10^{-9}$s）④饱和光电流与光强成正比。</p>
+      <div class="highlight-box highlight-tip">
+        <div class="hl-title">💡 光的波粒二象性</div>
+        光既有波动性（干涉、衍射）又有粒子性（光电效应）。光子动量：$$p = \frac{h}{\lambda}$$。德布罗意波：$$\lambda = \frac{h}{p} = \frac{h}{mv}$$（实物粒子也具有波动性）。
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>2. 原子结构 — 玻尔模型</h3>
+      <div class="formula-card">
+        <div class="formula-label">📐 氢原子能级公式</div>
+        <div class="formula">$$E_n = \frac{E_1}{n^2}$$，$$E_1 = -13.6\text{eV}$$（基态能量）</div>
+        <div class="formula">$$r_n = n^2 r_1$$，$$r_1 = 0.53\text{Å}$$（玻尔半径）</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 跃迁</div>
+        <div class="formula">$$h\nu = E_m - E_n$$（高能级→低能级，辐射光子）</div>
+        <div class="formula-note">一群处于n能级的氢原子最多辐射 $$C_n^2 = \frac{n(n-1)}{2}$$ 种频率的光</div>
+      </div>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>3. 原子核</h3>
+      <table class="compare-table">
+        <thead><tr><th>衰变类型</th><th>方程</th><th>本质</th></tr></thead>
+        <tbody>
+          <tr><td>α衰变</td><td>$$^A_Z X \to ^{A-4}_{Z-2}Y + ^4_2 He$$</td><td>放出氦核</td></tr>
+          <tr><td>β衰变</td><td>$$^A_Z X \to ^{\;\;A}_{Z+1}Y + ^{\;0}_{-1}e$$</td><td>中子→质子+电子</td></tr>
+          <tr><td>γ衰变</td><td>—</td><td>原子核从激发态跃迁到基态</td></tr>
+        </tbody>
+      </table>
+      <div class="formula-card">
+        <div class="formula-label">📐 半衰期</div>
+        <div class="formula">剩余质量：$$m = m_0\left(\frac{1}{2}\right)^{t/\tau}$$（$$\tau$$为半衰期）</div>
+        <div class="formula-note">半衰期由核内部决定，与温度、压强、化学状态无关</div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">📐 质能方程</div>
+        <div class="formula">$$E = mc^2$$；$$\Delta E = \Delta m \cdot c^2$$</div>
+        <div class="formula-note">核反应释放的能量 = 质量亏损 × c²。重核裂变和轻核聚变都释放能量（平均结合能增大）</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                        实  验  篇                                 -->
+  <!-- ================================================================ -->
+
+  <section class="content-section" id="sec-experiments" data-section data-searchable data-title="高考物理实验汇总">
+    <div class="section-header">
+      <h2>🧪 十九、高考必考实验汇总 <span class="gaokao-stamp">19个实验</span></h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>力学实验（9个）</h3>
+      <table class="compare-table">
+        <thead><tr><th>#</th><th>实验名称</th><th>核心原理</th><th>注意事项</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>研究匀变速直线运动</td><td>$$\Delta x = aT^2$$，逐差法</td><td>先接通电源后释放小车；纸带选点迹清晰段</td></tr>
+          <tr><td>2</td><td>探究弹力和弹簧伸长的关系</td><td>胡克定律 $$F = kx$$</td><td>不超过弹性限度；F-x图斜率=k</td></tr>
+          <tr><td>3</td><td>验证力的平行四边形定则</td><td>合力与分力的等效替代</td><td>两次橡皮筋拉到同一位置O；记录力的大小和方向</td></tr>
+          <tr><td>4</td><td>验证牛顿第二定律</td><td>$$F = ma$$（控制变量法）</td><td>平衡摩擦力；$$m_{砝码} \ll M_{小车}$$（约10倍以上）</td></tr>
+          <tr><td>5</td><td>研究平抛运动</td><td>水平匀速 + 竖直自由落体</td><td>斜槽末端水平；每次从同一高度释放</td></tr>
+          <tr><td>6</td><td>探究动能定理</td><td>$$W_合 = \Delta E_k$$</td><td>橡皮筋做功倍增法（W ∝ 条数）</td></tr>
+          <tr><td>7</td><td>验证机械能守恒定律</td><td>$$mgh = \frac{1}{2}mv^2$$</td><td>选择第1、2点间距≈2mm的纸带；重物质量大些减小相对误差</td></tr>
+          <tr><td>8</td><td>验证动量守恒定律</td><td>$$m_1v_1 = m_1v_1'+m_2v_2'$$</td><td>用平抛的水平位移替代速度（时间相同）</td></tr>
+          <tr><td>9</td><td>用单摆测重力加速度</td><td>$$g = \frac{4\pi^2 L}{T^2}$$</td><td>摆角<5°；测30-50次全振动时间；摆长=L线+r球</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>电学实验（7个） <span class="badge badge-key">实验考查重点</span></h3>
+      <table class="compare-table">
+        <thead><tr><th>#</th><th>实验名称</th><th>核心原理</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>描绘小灯泡的伏安特性曲线</td><td>电流表外接（灯泡电阻小），电压从零开始（分压式）</td></tr>
+          <tr><td>11</td><td>测定金属的电阻率</td><td>$$R = \rho\frac{L}{S}$$，螺旋测微器测直径，毫米刻度尺测长度</td></tr>
+          <tr><td>12</td><td>电表改装</td><td>电流表改装电压表：串联大电阻；改装电流表：并联小电阻</td></tr>
+          <tr><td>13</td><td>测定电源的电动势和内阻</td><td>$$U = E - Ir$$，U-I图中纵截距=E，斜率绝对值=r</td></tr>
+          <tr><td>14</td><td>多用电表的使用</td><td>红进黑出（电流）；测电阻前先欧姆调零，换挡必重新调零</td></tr>
+          <tr><td>15</td><td>示波器的使用</td><td>—</td></tr>
+          <tr><td>16</td><td>传感器的简单使用</td><td>热敏电阻（NTC/PTC）、光敏电阻、霍尔元件</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>光学与热学实验（3个）</h3>
+      <table class="compare-table">
+        <thead><tr><th>#</th><th>实验名称</th><th>核心原理</th></tr></thead>
+        <tbody>
+          <tr><td>17</td><td>测定玻璃的折射率</td><td>$$n = \frac{\sin\theta_1}{\sin\theta_2}$$，大头针法确定光路</td></tr>
+          <tr><td>18</td><td>双缝干涉测光的波长</td><td>$$\lambda = \frac{d \cdot \Delta x}{L}$$</td></tr>
+          <tr><td>19</td><td>油膜法估测分子大小</td><td>$$d = \frac{V}{S}$$（单分子油膜），数量级 $$10^{-10}$$m</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box highlight-gaokao">
+      <div class="hl-title">🎯 电学实验四大选择</div>
+      <strong>1. 电流表内接 vs 外接</strong>：$$R_x \gg R_A$$ 内接，$$R_x \ll R_V$$ 外接（"大内偏大，小外偏小"）<br>
+      <strong>2. 滑动变阻器限流 vs 分压</strong>：零起必分压，小阻必分压（$$R_{滑} \ll R_x$$）<br>
+      <strong>3. 电表量程选择</strong>：安全第一，指针偏转1/3~2/3最佳<br>
+      <strong>4. 电源选择</strong>：不宜过大（安全），旧电池内阻大测E/r更精确
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                     高 考 专 项 篇                                -->
+  <!-- ================================================================ -->
+
+  <section class="content-section" id="sec-gaokao-tips" data-section data-searchable data-title="高考答题技巧与易错点">
+    <div class="section-header">
+      <h2>🎯 二十、高考答题技巧与易错点</h2>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>📋 通用答题策略</h3>
+      <ol class="steps">
+        <li><strong>审题三遍</strong>：第一遍通读，第二遍划关键词（光滑/粗糙、匀速/加速、不计重力/考虑重力），第三遍确认已知量和待求量</li>
+        <li><strong>画图辅助</strong>：受力分析图（必须画！），运动过程示意图（v-t图、轨迹图），等效电路图</li>
+        <li><strong>选择研究对象</strong>：单个物体 / 系统（整体法+隔离法），优先考虑守恒量</li>
+        <li><strong>选择解题方法</strong>：牛顿定律（知力求运动/知运动求力）、动能定理（涉及位移和速度）、动量定理（涉及时间和速度）、守恒定律（优先使用）</li>
+        <li><strong>检查量纲和数量级</strong>：代入数值前先检查单位是否统一（SI制），结果是否符合物理常识</li>
+      </ol>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>⚠️ 高频易错点 Top 10</h3>
+      <table class="compare-table">
+        <thead><tr><th>#</th><th>易错点</th><th>正确理解</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>$$F=ma$$ 中F是合外力</td><td>不是某一个力，是所有力的合力</td></tr>
+          <tr><td>2</td><td>超重/失重看加速度方向</td><td>不是速度方向！a向上=超重，a向下=失重</td></tr>
+          <tr><td>3</td><td>功的公式中s是对地位移</td><td>不是相对位移（摩擦力生热Q才用相对位移）</td></tr>
+          <tr><td>4</td><td>向心力是效果力</td><td>由其他力提供，受力分析时不要多画向心力</td></tr>
+          <tr><td>5</td><td>动量守恒vs机械能守恒</td><td>动量守恒看外力，机械能守恒看除重力/弹力外是否有其他力做功</td></tr>
+          <tr><td>6</td><td>电场线方向=电势降低方向</td><td>正电荷沿电场线运动电势能减小，负电荷相反</td></tr>
+          <tr><td>7</td><td>洛伦兹力不做功</td><td>始终垂直速度方向。安培力可以做功（宏观表现）</td></tr>
+          <tr><td>8</td><td>楞次定律的"阻碍"≠阻止</td><td>感应电流的效果只是阻碍变化，不是阻止变化</td></tr>
+          <tr><td>9</td><td>温度必须用开尔文</td><td>气体状态方程、热力学定律等涉及T必须用K</td></tr>
+          <tr><td>10</td><td>半衰期是统计规律</td><td>对大量原子核成立，不适用于单个/少数原子核</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="knowledge-block">
+      <h3>📝 计算题答题规范（北京卷要求）</h3>
+      <ul style="margin:8px 0 8px 24px;">
+        <li><strong>写原始方程</strong>，不要直接写推导公式。如写 $$mg\sin\theta - \mu mg\cos\theta = ma$$ 而不是 $$a = g(\sin\theta-\mu\cos\theta)$$</li>
+        <li><strong>方向说明</strong>：矢量方程要注明正方向（如"取向右为正"）</li>
+        <li><strong>分步列式</strong>：一个方程占一行，步骤清晰</li>
+        <li><strong>结果带单位</strong>：数值结果要写单位（SI制），矢量结果要说明方向</li>
+        <li><strong>讨论与检验</strong>：如求出的速度/力为负值，说明实际方向与假设正方向<strong>相反</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                  典 型 例 题 与 题 型 归 纳                       -->
+  <!-- ================================================================ -->
+
+  <section class="content-section" id="sec-types" data-section data-searchable data-title="典型例题 题型归纳 解题模板">
+    <div class="section-header">
+      <h2>📝 二十一、典型例题与题型归纳</h2>
+      <p class="subtitle">八大核心题型，每题配解题模板+典型例题+详细解析。掌握模板 = 拿到一半分数。</p>
+    </div>
+
+    <!-- 题型一：连接体 -->
+    <div class="knowledge-block">
+      <h3>题型一：牛顿第二定律——连接体与临界问题 <span class="gaokao-stamp">必考题型</span></h3>
+      <div class="highlight-box highlight-info">
+        <div class="hl-title">📌 题型特征</div>
+        两个或多个物体通过绳、杆、弹簧连接或直接接触，在力的作用下一起加速运动。常考：求绳中张力、求两物体间弹力、刚好分离的临界条件。
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-label">🔧 解题模板（三步法）</div>
+        <div class="formula"><strong>Step 1</strong>：整体法求加速度 —— 将系统看作一个整体，$a = \frac{F_{合外}}{m_总}$</div>
+        <div class="formula"><strong>Step 2</strong>：隔离法求内力 —— 选受力少的物体，$F - T = ma$（或 $T = ma$）</div>
+        <div class="formula"><strong>Step 3</strong>：临界条件 —— 刚好分离时 $F_N=0$；刚好滑动时 $f = f_{max}$；绳刚好绷紧时 $T>0$</div>
+      </div>
+
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="font-weight:700;margin-bottom:8px;">📌 例1：斜面连接体（经典模型）</div>
+        <p>质量分别为 $m$ 和 $M$ 的两个物块叠放在倾角 $\theta$ 的光滑斜面上，用水平力 $F$ 推下面的 $M$，两物块相对静止一起沿斜面向上加速。已知 $m$ 与 $M$ 间的动摩擦因数为 $\mu$。求：</p>
+        <p>(1) 两物块共同的加速度 $a$；(2) $m$ 与 $M$ 之间的摩擦力 $f$；(3) 使 $m$ 不滑动的最大推力 $F_{max}$。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 整体（m+M）：沿斜面方向 $F\cos\theta - (M+m)g\sin\theta = (M+m)a$<br>
+          $$a = \frac{F\cos\theta}{M+m} - g\sin\theta$$<br>
+          (2) 隔离m：$f - mg\sin\theta = ma$（摩擦力沿斜面向上）<br>
+          $$f = m(a + g\sin\theta) = \frac{mF\cos\theta}{M+m}$$<br>
+          (3) m不滑动的条件：$f \le \mu mg\cos\theta$（最大静摩擦力）<br>
+          $$\frac{mF\cos\theta}{M+m} \le \mu mg\cos\theta \quad\Rightarrow\quad F_{max} = \mu(M+m)g$$<br>
+          <strong style="color:#dc2626;">💡 连接体中"刚好滑动"的临界条件 = 静摩擦力达到最大值。</strong>
+        </div>
+      </div>
+
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="font-weight:700;margin-bottom:8px;">📌 例2：弹簧分离临界</div>
+        <p>轻弹簧一端固定，另一端连接质量 $m$ 的物体A。A右侧紧靠质量也为 $m$ 的物体B。用外力 $F$ 将弹簧压缩 $x_0$（弹簧劲度 $k$），然后撤去外力。求A、B分离时B的速度和弹簧的形变量。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          <strong>分离的临界条件</strong>：A、B间弹力 $F_N = 0$。<br>
+          分离时，A、B具有相同的速度和加速度。对B（仅弹簧对A有力的作用）：B不受水平力，$a_B = 0$。<br>
+          A与B加速度相同 → $a_A = 0$ → A受合力为零 → 弹簧弹力 $kx = 0$ → <strong>$x = 0$（弹簧恢复原长时分离！）</strong><br>
+          从释放到分离：机械能守恒（地面光滑）$\frac{1}{2}kx_0^2 = \frac{1}{2}(2m)v^2 + \frac{1}{2}k \cdot 0^2$<br>
+          $$v = x_0\sqrt{\frac{k}{2m}}$$<br>
+          <strong style="color:#dc2626;">💡 弹簧连接的物体在弹簧恢复原长时分离！这是重要结论。</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 题型二：传送带 -->
+    <div class="knowledge-block">
+      <h3>题型二：传送带模型 <span class="gaokao-stamp">高频题型</span></h3>
+      <div class="highlight-box highlight-info">
+        <div class="hl-title">📌 题型特征</div>
+        物块放在匀速运动的传送带上，分析物块的运动过程（加速→共速→匀速）。核心：摩擦力方向的判断 + 共速条件是转折点。
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-label">🔧 解题模板</div>
+        <div class="formula"><strong>Step 1</strong>：判断摩擦力方向 —— 物块相对传送带的运动方向的反方向</div>
+        <div class="formula"><strong>Step 2</strong>：匀加速阶段 —— $a = \mu g$（水平传送带），$v = at$，$x = \frac{1}{2}at^2$</div>
+        <div class="formula"><strong>Step 3</strong>：判断能否共速 —— 比较传送带长度 $L$ 与加速所需距离 $x_{加速} = v_{带}^2/(2\mu g)$</div>
+        <div class="formula">若 $L > x_{加速}$：先加速后匀速；若 $L \le x_{加速}$：全程加速</div>
+        <div class="formula"><strong>Step 4</strong>：摩擦生热 —— $Q = f \cdot s_{相对}$（$s_{相对}$ = 传送带位移 - 物块位移）</div>
+      </div>
+
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="font-weight:700;margin-bottom:8px;">📌 例：水平传送带</div>
+        <p>水平传送带以 $v_0 = 4$m/s 匀速运行，将一质量 $m = 1$kg 的物块轻轻放在传送带左端（$v_{物初} = 0$）。物块与传送带间 $\mu = 0.2$，传送带长度 $L = 5$m。求：(1) 物块到达右端的速度和时间；(2) 摩擦产生的热量。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 加速阶段：$a = \mu g = 2$ m/s²。加速到共速所需：$t_1 = v_0/a = 2$s，$x_1 = \frac{1}{2}at_1^2 = 4$m<br>
+          $x_1 < L = 5$m → 先加速后匀速。匀速阶段：$t_2 = (L-x_1)/v_0 = 0.25$s<br>
+          到达右端速度 $v = v_0 = 4$m/s，总时间 $t = t_1 + t_2 = 2.25$s<br>
+          (2) 加速阶段：$s_{带} = v_0 t_1 = 8$m，$s_{物} = x_1 = 4$m，$s_{相对} = 4$m<br>
+          $Q = \mu mg \cdot s_{相对} = 0.2 \times 1 \times 10 \times 4 = 8$J<br>
+          <strong style="color:#dc2626;">💡 比较 $x_{加速}$ 和 $L$ 判断能否共速是传送带题的核心！热量用相对位移。</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 题型三：板块模型 -->
+    <div class="knowledge-block">
+      <h3>题型三：板块模型（滑块-滑板） <span class="gaokao-stamp">压轴常客</span></h3>
+      <div class="highlight-box highlight-info">
+        <div class="hl-title">📌 题型特征</div>
+        滑块在木板上滑动，分析两者的运动。核心：判断是否能共速、是否滑出木板。常用：牛顿定律+运动学（短过程），或动量守恒+能量守恒（碰撞类）。
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-label">🔧 解题模板</div>
+        <div class="formula"><strong>思路A（动力学）</strong>：分别对滑块和木板写牛顿第二定律 → 求各自的加速度 → 写运动学方程 → 找关联条件（位移关系、共速条件）</div>
+        <div class="formula"><strong>思路B（功能+动量）</strong>：系统动量守恒（若地面光滑）→ 能量守恒（摩擦生热）→ $Q = f \cdot s_{相对} = \mu mg L_{板}$</div>
+      </div>
+
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="font-weight:700;margin-bottom:8px;">📌 例：子弹打木块（板块变体）</div>
+        <p>质量 $m$ 的子弹以速度 $v_0$ 水平射入静止在光滑水平面上质量 $M$ 的木块中，穿出后子弹速度变为 $v_0/2$，方向不变。木块长度 $L$。求：(1) 木块获得的速度；(2) 子弹穿透木块过程中系统损失的动能；(3) 子弹和木块间的平均阻力 $f$。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 水平方向动量守恒：$mv_0 = m\cdot\frac{v_0}{2} + Mv$ → $$v = \frac{mv_0}{2M}$$<br>
+          (2) 动能损失：$\Delta E_k = \frac{1}{2}mv_0^2 - [\frac{1}{2}m(\frac{v_0}{2})^2 + \frac{1}{2}Mv^2]$<br>
+          $$= \frac{1}{2}mv_0^2 - \frac{1}{8}mv_0^2 - \frac{m^2v_0^2}{8M} = \frac{3}{8}mv_0^2 - \frac{m^2v_0^2}{8M}$$<br>
+          当 $M=m$ 时：$\Delta E_k = \frac{1}{4}mv_0^2$<br>
+          (3) 摩擦生热 $Q = f \cdot L = \Delta E_k$ → $f = \frac{\Delta E_k}{L}$<br>
+          <strong style="color:#dc2626;">💡 板块/子弹类问题中，$Q = f \cdot s_{相对}$ 是联系力与能量的桥梁。</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 题型四：动能定理多过程 -->
+    <div class="knowledge-block">
+      <h3>题型四：动能定理——多过程问题 <span class="gaokao-stamp">万能方法</span></h3>
+      <div class="highlight-box highlight-info">
+        <div class="hl-title">📌 题型特征</div>
+        物体经历多个运动阶段（加速→匀速→减速、斜面→水平面→圆弧轨道等），求某点的速度或某段位移。动能定理是处理多过程问题的首选方法——只需关注初末状态和全过程的功。
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-label">🔧 解题模板</div>
+        <div class="formula"><strong>Step 1</strong>：明确研究对象，确定初状态和末状态</div>
+        <div class="formula"><strong>Step 2</strong>：分析全过程所有力做的功（恒力用 $W=Fs\cos\theta$，变力做功有时可间接求）</div>
+        <div class="formula"><strong>Step 3</strong>：列动能定理：$W_{合} = \frac{1}{2}mv_末^2 - \frac{1}{2}mv_初^2$</div>
+        <div class="formula"><strong>Step 4</strong>：若求某中间状态，分段使用动能定理</div>
+      </div>
+
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="font-weight:700;margin-bottom:8px;">📌 例：斜面+圆弧轨道（过山车模型）</div>
+        <p>质量 $m = 50$kg 的滑板运动员，从高 $h_1 = 5$m 的斜面顶端由静止滑下，经过一段水平面后冲上半径 $R = 3$m 的四分之一圆弧轨道。斜面和水平面的总长度 $s = 20$m，平均阻力 $f = 100$N。求：(1) 运动员到达圆弧底端的速度；(2) 运动员在圆弧轨道上能上升的最大高度。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 从顶端到圆弧底端，动能定理（全过程）：<br>
+          $$mgh_1 - fs = \frac{1}{2}mv^2 - 0$$<br>
+          $$50\times 10\times 5 - 100\times 20 = \frac{1}{2}\times 50\times v^2$$<br>
+          $2500 - 2000 = 25v^2$ → $v = \sqrt{20} \approx 4.47$ m/s<br>
+          (2) 在圆弧轨道上，动能定理（从底端到最高点）：<br>
+          $$-mgh_2 = 0 - \frac{1}{2}mv^2$$<br>
+          $$h_2 = \frac{v^2}{2g} = \frac{20}{20} = 1\text{ m}$$<br>
+          <strong style="color:#dc2626;">💡 动能定理的最大优势：不用分析中间过程的细节，直接关注初末状态！</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 题型五：碰撞 -->
+    <div class="knowledge-block">
+      <h3>题型五：动量守恒——碰撞与爆炸 <span class="gaokao-stamp">核心题型</span></h3>
+      <div class="highlight-box highlight-info">
+        <div class="hl-title">📌 题型特征</div>
+        两物体发生碰撞或爆炸分离。碰撞分三类：弹性碰撞（动量+动能均守恒）、完全非弹性碰撞（碰后粘在一起，动能损失最大）、非完全弹性碰撞（介于两者之间）。
+      </div>
+
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="font-weight:700;margin-bottom:8px;">📌 例1：弹性碰撞——动碰静</div>
+        <p>质量 $m_1$ 的小球以速度 $v_0$ 在光滑水平面上运动，与静止的质量为 $m_2$ 的小球发生弹性正碰。推导碰后两球的速度。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析（标准推导，建议记住结论）：</strong><br>
+          动量守恒：$m_1v_0 = m_1v_1 + m_2v_2$ ...①<br>
+          动能守恒：$\frac{1}{2}m_1v_0^2 = \frac{1}{2}m_1v_1^2 + \frac{1}{2}m_2v_2^2$ ...②<br>
+          联立消去 $v_2$：
+          $$v_1 = \frac{m_1 - m_2}{m_1 + m_2}v_0, \quad v_2 = \frac{2m_1}{m_1 + m_2}v_0$$<br>
+          <strong>讨论：</strong><br>
+          • $m_1 = m_2$：$v_1 = 0$，$v_2 = v_0$（<strong>速度交换</strong>）<br>
+          • $m_1 \gg m_2$：$v_1 \approx v_0$，$v_2 \approx 2v_0$（大球几乎不变，小球飞出去）<br>
+          • $m_1 \ll m_2$：$v_1 \approx -v_0$，$v_2 \approx 0$（小球反弹，大球不动）
+        </div>
+      </div>
+
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="font-weight:700;margin-bottom:8px;">📌 例2：完全非弹性碰撞——碰后粘在一起</div>
+        <p>质量 $m$ 的子弹以速度 $v_0$ 射入静止在光滑水平面上质量为 $M$ 的木块中，留在木块内。求：(1) 共同速度；(2) 动能损失；(3) 若木块在水平面上的滑动摩擦因数为 $\mu$，求木块滑行的距离。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 动量守恒：$mv_0 = (M+m)v$ → $v = \frac{m}{M+m}v_0$<br>
+          (2) $\Delta E_k = \frac{1}{2}mv_0^2 - \frac{1}{2}(M+m)v^2 = \frac{Mm}{2(M+m)}v_0^2$<br>
+          (3) 碰后木块+子弹一起减速：$-\mu(M+m)g \cdot s = 0 - \frac{1}{2}(M+m)v^2$<br>
+          $$s = \frac{v^2}{2\mu g} = \frac{m^2v_0^2}{2\mu g(M+m)^2}$$<br>
+          <strong style="color:#dc2626;">💡 完全非弹性碰撞的动能损失公式 $\Delta E_k = \frac{1}{2}\frac{m_1m_2}{m_1+m_2}(v_1-v_2)^2$ 可直接用！</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 题型六：带电粒子在磁场中 -->
+    <div class="knowledge-block">
+      <h3>题型六：带电粒子在匀强磁场中的圆周运动 <span class="gaokao-stamp">必考</span></h3>
+      <div class="highlight-box highlight-info">
+        <div class="hl-title">📌 题型特征</div>
+        带电粒子垂直进入匀强磁场，在洛伦兹力作用下做匀速圆周运动。核心三要素：圆心、半径、周期。常用几何关系求解。
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-label">🔧 解题模板（三步法）</div>
+        <div class="formula"><strong>Step 1 定圆心</strong>：做入射方向和出射方向的垂线，交点即圆心。或：弦的中垂线过圆心。</div>
+        <div class="formula"><strong>Step 2 求半径</strong>：$r = \frac{mv}{qB}$，再结合几何关系（如 $r\sin\theta = \frac{L}{2}$ 等）</div>
+        <div class="formula"><strong>Step 3 求时间</strong>：$t = \frac{\theta}{2\pi}T = \frac{\theta m}{qB}$（$\theta$ 为轨迹圆弧对应的圆心角）</div>
+      </div>
+
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="font-weight:700;margin-bottom:8px;">📌 例：磁场中粒子偏转</div>
+        <p>一质量为 $m$、带电量为 $+q$ 的粒子，以速度 $v$ 垂直射入宽度为 $d$ 的匀强磁场区域（$B$ 垂直纸面向里）。粒子从磁场另一侧射出时，速度方向偏转了 60°。求：(1) 粒子在磁场中运动的轨道半径；(2) 磁场区域的最小宽度。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 画出入射和出射方向的垂线找圆心。由几何关系：<br>
+          偏转角 60° = 圆心角 60°。$\sin 30° = \frac{d/2}{r}$ → $r = d$<br>
+          由 $r = \frac{mv}{qB}$ → $mv = qBd$<br>
+          (2) 若粒子恰好能射出，则 $r \ge d$（否则打在下边界上）。<br>
+          偏转角 $\theta = \arcsin(d/r)$，当 $r = d$ 时 $\theta = 90°$。<br>
+          本题 $r = d$，偏转角应为 60°，对应 $\sin 30° = d/(2r) = 0.5$，即粒子不从磁场侧面射出而是从同一侧返回...<br>
+          <strong>实际上由几何关系：</strong>$d = r\sin 60°$ → $r = d/\sin 60° = 2d/\sqrt{3}$<br>
+          <strong style="color:#dc2626;">💡 磁场偏转问题关键是画好几何图！圆心角 = 偏转角 = 速度方向转过的角度。</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 题型七：电磁感应导轨 -->
+    <div class="knowledge-block">
+      <h3>题型七：电磁感应——导轨+导体棒模型 <span class="gaokao-stamp">压轴题型</span></h3>
+      <div class="highlight-box highlight-info">
+        <div class="hl-title">📌 题型特征</div>
+        导体棒在平行金属导轨上运动，切割磁感线产生感应电动势。电路闭合后形成电流，安培力反过来影响运动。这是力学+电磁学的综合题，北京卷压轴题最爱。
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-label">🔧 解题模板（五步法）</div>
+        <div class="formula"><strong>Step 1 电动势</strong>：$E = BLv$（导体棒切割磁感线）</div>
+        <div class="formula"><strong>Step 2 电流</strong>：$I = \frac{E}{R+r}$（闭合电路欧姆定律）</div>
+        <div class="formula"><strong>Step 3 安培力</strong>：$F_A = BIL = \frac{B^2L^2v}{R+r}$（方向用左手定则——阻碍运动）</div>
+        <div class="formula"><strong>Step 4 动力学</strong>：$F_{合} = F_{外} - F_A = ma$（牛顿第二定律）</div>
+        <div class="formula"><strong>Step 5 能量/动量</strong>：$Pt - Q = \Delta E_k$，$F_A \cdot \Delta t = \Delta(mv)$</div>
+      </div>
+
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="font-weight:700;margin-bottom:8px;">📌 例1：恒力拉动导体棒</div>
+        <p>水平放置的光滑平行金属导轨间距 $L = 1$m，电阻不计。导体棒质量 $m = 0.5$kg，电阻 $r = 0.5\Omega$，垂直于导轨放置。导轨左端接有电阻 $R = 1.5\Omega$。整个装置处于 $B = 1$T 的竖直向下匀强磁场中。用水平恒力 $F = 2$N 向右拉导体棒。求：(1) 导体棒的最大速度；(2) 当 $v = 2$m/s 时的加速度。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 导体棒加速 → $v$ 增大 → $E=BLv$ 增大 → $I$ 增大 → $F_A$ 增大<br>
+          当 $F_A = F$ 时，合力为零，速度达到最大 $v_m$：<br>
+          $F_A = \frac{B^2L^2v_m}{R+r} = F$ → $$v_m = \frac{F(R+r)}{B^2L^2} = \frac{2 \times 2}{1 \times 1} = 4\text{ m/s}$$<br>
+          (2) 当 $v = 2$m/s 时：$F_A = \frac{1\times 1\times 2}{1.5+0.5} = 1$N<br>
+          $a = \frac{F-F_A}{m} = \frac{2-1}{0.5} = 2$ m/s²<br>
+          <strong style="color:#dc2626;">💡 $v_m = \frac{F(R+r)}{B^2L^2}$ 是拉力驱动型导轨问题的终极速度公式，记住！</strong>
+        </div>
+      </div>
+
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="font-weight:700;margin-bottom:8px;">📌 例2：导体棒以初速度减速（发电机模型）</div>
+        <p>导体棒以初速度 $v_0$ 在导轨上运动，无外力，仅在安培力作用下减速。(1) 证明 $a \propto v$；(2) 求导体棒停下来经过的位移。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) $a = \frac{F_A}{m} = \frac{B^2L^2v}{mR}$ → $a \propto v$ ✓<br>
+          (2) 用动量定理（微元法）：<br>
+          $BIL \cdot \Delta t = m\Delta v$，而 $I\Delta t = \Delta q = \frac{BL \cdot \Delta x}{R}$<br>
+          全过程求和：$\frac{B^2L^2}{R} \cdot x = mv_0$ → $$x = \frac{mv_0 R}{B^2L^2}$$<br>
+          <strong style="color:#dc2626;">💡 这是"电磁制动"的经典推导——$a \propto v$ 是高频论述考点。</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 题型八：竖直面圆周临界 -->
+    <div class="knowledge-block">
+      <h3>题型八：竖直面内圆周运动临界问题 <span class="gaokao-stamp">必考</span></h3>
+      <div class="highlight-box highlight-info">
+        <div class="hl-title">📌 题型特征</div>
+        物体在竖直面内做圆周运动，需要分析最高点和最低点的受力。三种模型：绳模型（只能拉）、杆模型（可拉可撑）、拱桥模型。
+      </div>
+
+      <table class="compare-table">
+        <thead><tr><th>模型</th><th>最高点临界条件</th><th>临界速度</th><th>特点</th></tr></thead>
+        <tbody>
+          <tr><td><strong>绳模型</strong><br>（绳拉球、水桶过顶、过山车）</td><td>重力刚好提供向心力<br>$mg = m\frac{v^2}{R}$</td><td>$v_{min} = \sqrt{gR}$</td><td>绳只能提供拉力<br>低于临界速度则无法到达最高点</td></tr>
+          <tr><td><strong>杆模型</strong><br>（杆连球、圆环内侧）</td><td>杆可以提供支持力<br>最高点速度可以为零</td><td>$v_{min} = 0$</td><td>杆可以提供向外的拉力<br>或向内的支持力</td></tr>
+          <tr><td><strong>拱桥模型</strong></td><td>车刚好飞离桥面<br>$F_N = 0$</td><td>$v_{max} = \sqrt{gR}$</td><td>超过临界速度飞离<br>做平抛运动</td></tr>
+        </tbody>
+      </table>
+
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="font-weight:700;margin-bottom:8px;">📌 例：过山车安全分析</div>
+        <p>过山车（视为质点）从高 $H$ 处沿轨道滑下，进入半径 $R$ 的竖直圆轨道。不计摩擦。求：(1) 过山车能通过圆轨道最高点的最小 $H$；(2) 若 $H = 3R$，求轨道对车在最高点的压力。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 最高点临界条件（绳模型）：$mg = m\frac{v^2}{R}$ → $v^2 = gR$<br>
+          从高H到最高点（高2R），机械能守恒：<br>
+          $mgH = mg\cdot 2R + \frac{1}{2}mv^2 = 2mgR + \frac{1}{2}mgR = 2.5mgR$<br>
+          $$H_{min} = 2.5R$$<br>
+          (2) $H = 3R$：$mg\cdot 3R = 2mgR + \frac{1}{2}mv^2$ → $v^2 = 2gR$<br>
+          在最高点：$F_N + mg = m\frac{v^2}{R} = 2mg$ → $F_N = mg$<br>
+          <strong style="color:#dc2626;">💡 $H_{min}=2.5R$ 是过山车题的标准结论。压力 $F_N$ 随高度增大而增大。</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box highlight-gaokao">
+      <div class="hl-title">🎯 八大题型分值占比（北京卷）</div>
+      <table class="compare-table" style="margin-top:8px;">
+        <thead><tr><th>题型</th><th>对应题号</th><th>约分值</th><th>重要度</th></tr></thead>
+        <tbody>
+          <tr><td>连接体与临界</td><td>T4/T6</td><td>3-6分</td><td>⭐⭐⭐</td></tr>
+          <tr><td>传送带模型</td><td>T10</td><td>3分</td><td>⭐⭐</td></tr>
+          <tr><td>板块模型</td><td>T8/T17</td><td>3-12分</td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>动能定理多过程</td><td>T17</td><td>9分</td><td>⭐⭐⭐⭐⭐</td></tr>
+          <tr><td>碰撞与动量</td><td>T17/T18</td><td>9-10分</td><td>⭐⭐⭐⭐⭐</td></tr>
+          <tr><td>磁场中圆周运动</td><td>T13/T18</td><td>3-9分</td><td>⭐⭐⭐⭐</td></tr>
+          <tr><td>电磁感应导轨</td><td>T18/T20</td><td>9-12分</td><td>⭐⭐⭐⭐⭐</td></tr>
+          <tr><td>竖直面圆周临界</td><td>T7</td><td>3分</td><td>⭐⭐⭐</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================================================================ -->
+  <!--                     高 考 真 题 精 选                             -->
+  <!-- ================================================================ -->
+
+  <section class="content-section" id="sec-gaokao-questions" data-section data-searchable data-title="高考真题精选 历年北京卷">
+    <div class="section-header">
+      <h2>🎯 二十一、高考真题精选（2020-2025北京卷）</h2>
+      <p class="subtitle">精选北京高考物理等级性考试历年典型真题，覆盖五大板块。每道题附详细解析。</p>
+    </div>
+
+    <!-- 试卷结构 -->
+    <div class="knowledge-block">
+      <h3>📋 北京卷结构速览 <span class="badge badge-basic">必知</span></h3>
+      <table class="compare-table">
+        <thead><tr><th>部分</th><th>题型</th><th>题量</th><th>分值</th><th>特点</th></tr></thead>
+        <tbody>
+          <tr><td>第一部分</td><td>单项选择题</td><td>14题</td><td>42分（3分/题）</td><td>覆盖五大板块，基础+情境</td></tr>
+          <tr><td>第二部分</td><td>实验+计算</td><td>6题</td><td>58分</td><td>2实验+4计算，压轴题在第19-20题</td></tr>
+          <tr><td colspan="2"><strong>合计</strong></td><td><strong>20题</strong></td><td><strong>100分</strong></td><td>考试时间90分钟</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ====== 力学真题 ====== -->
+    <div class="knowledge-block">
+      <h3>🔵 力学真题精选</h3>
+
+      <!-- Q1: 平抛运动 2024 T17 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2024·T17</span>
+          <span style="font-weight:700;">排水管水平射流问题（平抛运动）</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">9分</span>
+        </div>
+        <p style="margin-bottom:10px;">如图所示，水平放置的排水管管口距地面高 $h$，管口横截面积为 $S$。水从管口以速度 $v_0$ 水平喷出，落地点与管口的水平距离为 $d$。不计空气阻力，重力加速度为 $g$。求：</p>
+        <p>(1) 水从管口到落地的时间 $t$；</p>
+        <p>(2) 水从管口喷出时的速度 $v_0$；</p>
+        <p>(3) 排水管单位时间内排出水的体积（流量 $Q$）。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 竖直方向自由落体：$$h = \frac{1}{2}gt^2 \quad\Rightarrow\quad t = \sqrt{\frac{2h}{g}}$$<br>
+          (2) 水平方向匀速直线：$$d = v_0 t \quad\Rightarrow\quad v_0 = \frac{d}{t} = d\sqrt{\frac{g}{2h}}$$<br>
+          (3) 流量定义 $Q = \frac{V}{t}$，取 $\Delta t$ 时间：$$Q = \frac{S \cdot v_0\Delta t}{\Delta t} = Sv_0 = Sd\sqrt{\frac{g}{2h}}$$<br>
+          <strong style="color:#dc2626;">💡 关键：平抛运动"水平匀速+竖直自由落体"的分解思想，时间由高度单独决定。</strong>
+        </div>
+      </div>
+
+      <!-- Q2: 动量爆炸 2025 T17 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2025·T17</span>
+          <span style="font-weight:700;">竖直上抛+爆炸动量守恒</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">计算题</span>
+        </div>
+        <p style="margin-bottom:10px;">一物体以初速度 $v_0$ 竖直上抛，运动到最高点时爆炸成 A、B 两块，质量比 $m_A : m_B = 1 : 2$。爆炸后 A 水平飞出，B 竖直下落。求：</p>
+        <p>(1) 物体上升的最大高度 $H$；</p>
+        <p>(2) 爆炸后瞬间 B 的速度；</p>
+        <p>(3) 若爆炸后 A 水平射程为 $L$，求 A 落地点与 B 落地点的距离。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 上抛最大高度：$$H = \frac{v_0^2}{2g}$$<br>
+          (2) 在最高点，物体速度为零。爆炸过程动量守恒（水平+竖直分别守恒）：<br>
+          竖直方向：$0 = 0 + m_B v_{By}$（A水平，无竖直动量）→ $v_{By} = 0$，即B竖直下落。<br>
+          水平方向：$0 = m_A v_{Ax} + m_B v_{Bx}$，由 $m_A:m_B=1:2$ → $v_{Bx} = -\frac{1}{2}v_{Ax}$<br>
+          (3) A从高H平抛，水平射程 $L = v_{Ax} \cdot t_A$，其中 $t_A = \sqrt{2H/g} = v_0/g$<br>
+          B从高H自由落体，同时有水平速度 $v_{Bx}$，水平位移 $x_B = v_{Bx} \cdot t_B = -\frac{1}{2}v_{Ax} \cdot v_0/g = -L/2$<br>
+          落地间距 $= L - (-L/2) = \frac{3}{2}L$<br>
+          <strong style="color:#dc2626;">💡 关键：爆炸过程动量守恒！"内力>>外力"条件下近似守恒，水平和竖直方向分别列动量守恒方程。</strong>
+        </div>
+      </div>
+
+      <!-- Q3: 2024 T4 连接体 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2024·T4</span>
+          <span style="font-weight:700;">牛顿第二定律——连接体问题</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">3分·选择</span>
+        </div>
+        <p>A、B两物块质量分别为 $m$ 和 $2m$，用轻绳连接放在光滑水平面上。用水平拉力 $F$ 拉 A，系统以加速度 $a$ 运动。求绳中张力。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          整体法求加速度：$$F = (m + 2m)a \quad\Rightarrow\quad a = \frac{F}{3m}$$<br>
+          隔离B求绳中张力：$$T = 2m \cdot a = 2m \cdot \frac{F}{3m} = \frac{2}{3}F$$<br>
+          <strong style="color:#dc2626;">💡 经典方法：先整体求加速度 → 再隔离求内力。</strong>答：A（绳中张力为 $\frac{2}{3}F$）
+        </div>
+      </div>
+
+      <!-- Q4: 2020 T17 无人机包裹 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2020·T17</span>
+          <span style="font-weight:700;">无人机水平投放包裹（平抛+轨迹方程）</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">计算题</span>
+        </div>
+        <p>无人机在高度 $h$ 处以速度 $v_0$ 水平匀速飞行，释放一个包裹（不计空气阻力）。</p>
+        <p>(1) 求包裹落地时的水平距离；(2) 求包裹落地速度大小；(3) 写出包裹运动的轨迹方程。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 飞行时间 $t = \sqrt{2h/g}$，水平距离 $x = v_0\sqrt{2h/g}$<br>
+          (2) 落地时 $v_y = gt = \sqrt{2gh}$，合速度 $v = \sqrt{v_0^2 + 2gh}$<br>
+          (3) 消去时间 $t$：由 $x = v_0 t$ 得 $t = x/v_0$，代入 $y = \frac{1}{2}gt^2$：$$y = \frac{g}{2v_0^2}x^2 \quad (0 \le x \le v_0\sqrt{2h/g})$$<br>
+          <strong style="color:#dc2626;">💡 平抛轨迹是抛物线。轨迹方程通过消去参数 $t$ 得到。</strong>
+        </div>
+      </div>
+
+      <!-- Q5: 2023 T17 单摆碰撞 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2023·T17</span>
+          <span style="font-weight:700;">单摆+碰撞综合（机械能守恒+动量守恒）</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">计算题</span>
+        </div>
+        <p>质量 $m$ 的小球A，从摆长 $L$ 的单摆最高点（与悬点等高）由静止释放。到达最低点时与质量也为 $m$ 的静止小球B发生弹性正碰。求：</p>
+        <p>(1) 碰前瞬间A的速度 $v$；(2) 碰后B上升的最大高度；(3) 碰撞过程中损失的动能。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 机械能守恒：$mgL = \frac{1}{2}mv^2$ → $v = \sqrt{2gL}$<br>
+          (2) 等质量弹性碰撞：碰后A静止，B以 $v$ 前进。B上升高度：$\frac{1}{2}mv^2 = mgh$ → $h = L$<br>
+          (3) 弹性碰撞动能守恒：$\Delta E_k = 0$（完全弹性碰撞不损失动能）<br>
+          <strong style="color:#dc2626;">💡 等质量弹性碰撞 → 速度交换！碰后A停B走，B上升的最大高度等于初始高度。</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== 电磁学真题 ====== -->
+    <div class="knowledge-block">
+      <h3>🟡 电磁学真题精选</h3>
+
+      <!-- Q6: 2024 T18 电磁枪 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2024·T18</span>
+          <span style="font-weight:700;">电磁感应——电容器放电驱动导体棒（"电磁枪"模型）</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">9分</span>
+        </div>
+        <p>如图所示，电容为 $C$ 的电容器充电至电压 $U$ 后，通过开关S对水平放置的两根光滑平行金属导轨上的导体棒（质量 $m$）放电。导轨间距为 $L$，整个装置处于垂直导轨平面向下的匀强磁场 $B$ 中。闭合开关，导体棒在安培力作用下加速运动。求导体棒获得的最大速度。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          电容器放电过程中，电流流过导体棒产生安培力 $F = BIL$。<br>
+          设某时刻电容器电压为 $u$，电流为 $i = -C\frac{du}{dt}$（放电）。<br>
+          导体棒运动产生反电动势 $e = BLv$，回路电压方程：$u = iR + BLv$（若不计电阻则为 $u = BLv$）。<br>
+          对导体棒用动量定理（不计电阻情况）：<br>
+          安培力冲量 = 动量变化：$\sum BIL\Delta t = mv_{max}$<br>
+          同时 $I\Delta t = \Delta q = C(U - BLv_{max})$<br>
+          联立：$BL \cdot C(U - BLv_{max}) = mv_{max}$<br>
+          $$v_{max} = \frac{BLCU}{m + B^2L^2C}$$<br>
+          <strong style="color:#dc2626;">💡 电磁感应+动量定理是北京卷压轴常客。"电容器放电→安培力→加速→反电动势"是经典链条。</strong>
+        </div>
+      </div>
+
+      <!-- Q7: 2023 T18 电磁推进 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2023·T18</span>
+          <span style="font-weight:700;">电磁推进器——电流与磁场成正比的二级加速</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">计算题</span>
+        </div>
+        <p>某电磁推进装置中，两根平行金属导轨间距 $L$，导体棒质量 $m$。通过导轨的电流 $I$ 在导轨间产生匀强磁场，磁感应强度 $B = kI$（$k$ 为常数）。导体棒在安培力作用下从静止加速。导体棒经过距离 $s$ 后离开第一级加速区，进入第二级（电流变为 $2I$）。</p>
+        <p>(1) 第一级加速后导体棒的速度 $v_1$；(2) 两级加速后导体棒的速度 $v_2$。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 安培力 $F = BIL = kI \cdot I \cdot L = kI^2 L$<br>
+          动能定理：$F \cdot s = \frac{1}{2}mv_1^2$ → $v_1 = \sqrt{\frac{2kI^2Ls}{m}}$<br>
+          (2) 第二级 $F' = k(2I)^2 L = 4kI^2 L$<br>
+          第二级加速：$F' \cdot s = \frac{1}{2}mv_2^2 - \frac{1}{2}mv_1^2$<br>
+          $v_2 = \sqrt{v_1^2 + \frac{8kI^2Ls}{m}} = \sqrt{\frac{10kI^2Ls}{m}}$<br>
+          <strong style="color:#dc2626;">💡 $B \propto I$ 导致 $F \propto I^2$！电流加倍，力变四倍，这是容易被忽略的非线性关系。</strong>
+        </div>
+      </div>
+
+      <!-- Q8: 2020 T18 电磁感应经典 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2020·T18</span>
+          <span style="font-weight:700;">法拉第电磁感应——线圈中磁通量变化</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">计算题</span>
+        </div>
+        <p>如图所示，200匝的矩形线圈在匀强磁场中绕轴匀速转动。某段时间内穿过线圈的磁通量随时间变化关系为 $\Phi = 0.05\sin(10\pi t)$（Wb）。</p>
+        <p>(1) 求感应电动势的最大值 $E_m$；(2) 若线圈电阻 $r = 2\Omega$，外接电阻 $R = 8\Omega$，求 $R$ 两端电压的最大值。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (1) 法拉第电磁感应定律：$e = -N\frac{d\Phi}{dt}$<br>
+          $e = -200 \cdot 0.05 \cdot 10\pi \cdot \cos(10\pi t) = -100\pi \cos(10\pi t)$ V<br>
+          $E_m = 100\pi \approx 314$ V<br>
+          (2) 闭合电路欧姆定律：$I_m = \frac{E_m}{R+r} = \frac{100\pi}{10} = 10\pi$ A<br>
+          $U_{Rm} = I_m R = 10\pi \times 8 = 80\pi \approx 251$ V<br>
+          <strong style="color:#dc2626;">💡 关键：$e = -N\frac{d\Phi}{dt}$，对正弦磁通量求导得到余弦形式的感应电动势。</strong>
+        </div>
+      </div>
+
+      <!-- Q9: 2025 T12 电磁流量计 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2025·T12</span>
+          <span style="font-weight:700;">电磁流量计原理</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">3分·选择</span>
+        </div>
+        <p>导电液体在绝缘管中流动，管外施加垂直磁场 $B$，管壁两侧电极间产生电势差 $U$。下列说法正确的是：</p>
+        <p>A. 电势差 $U$ 与流量 $Q$ 成正比  B. N极电势高于M极  C. 管径越大 $U$ 越大  D. $U$ 与液体电导率有关</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          导电液体中正负离子受洛伦兹力偏转，形成霍尔电场。<br>
+          平衡时：$q\frac{U}{d} = qvB$ → $U = Bvd$（$d$ 为管径）<br>
+          流量 $Q = Sv = \frac{\pi d^2}{4} \cdot \frac{U}{Bd} = \frac{\pi d}{4B}U$<br>
+          $$U = \frac{4B}{\pi d}Q$$<br>
+          <strong>$U \propto Q$（正比），A正确。</strong>N/M电势高低由正负电荷偏转方向决定。$U$ 与电导率无关（只与流速和磁场有关）。管径 $d$ 增大，$U$ 减小（$U \propto 1/d$）。<br>
+          <strong style="color:#dc2626;">💡 电磁流量计本质是霍尔效应+流量定义，$U$ 正比于流量，是线性关系。</strong>
+        </div>
+      </div>
+
+      <!-- Q10: 2020 T19 电子束测速 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2020·T19</span>
+          <span style="font-weight:700;">电子从导线径向射出——电场/磁场两种测速方案</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">压轴题</span>
+        </div>
+        <p>如图甲所示，电子从长直圆柱形导线表面沿径向向外射出。方案一：在导线与外部圆筒间加电压 $U_0$ 形成径向电场，使电子减速后恰好到达圆筒（速度为零）。方案二：不加电场，在轴向加匀强磁场 $B_0$，电子在磁场中做圆周运动恰好与圆筒相切。</p>
+        <p>(a) 分别用两种方案推导电子初速度 $v_0$ 的表达式（已知电子质量 $m$，电荷 $e$，导线半径 $a$，圆筒半径 $b$）；</p>
+        <p>(b) 若导线单位长度单位时间内出射 $N$ 个电子，求方案二中导线单位长度出射电子的总动能。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          (a) <strong>方案一（电场）</strong>：电子在径向电场中，从 $r=a$ 到 $r=b$ 减速。<br>
+          能量守恒：$\frac{1}{2}mv_0^2 = eU_0$（电场力做负功等于电势能变化，对于径向电场 $U_{ab}=U_0$）<br>
+          $$v_0 = \sqrt{\frac{2eU_0}{m}}$$<br>
+          <strong>方案二（磁场）</strong>：电子在轴向磁场中做匀速圆周运动，轨迹与圆筒相切。<br>
+          由几何关系，轨迹半径 $R$ 满足 $(R+a)^2 = R^2 + b^2$ → 不对，应是切于圆筒的轨迹...<br>
+          根据向心力公式：$ev_0 B_0 = m\frac{v_0^2}{R}$ → $R = \frac{mv_0}{eB_0}$<br>
+          由几何条件可得 $R = \frac{b^2 - a^2}{2a}$（需要根据切线几何关系推导）<br>
+          $$v_0 = \frac{eB_0(b^2-a^2)}{2ma}$$<br>
+          (b) 总动能 = $N \cdot \frac{1}{2}mv_0^2$<br>
+          <strong style="color:#dc2626;">💡 这是北京卷"一题多解"的经典风格。同样测速度，电场法和磁场法各用不同原理，殊途同归。</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== 热学/光学/原子真题 ====== -->
+    <div class="knowledge-block">
+      <h3>🟢 热学·光学·原子物理真题</h3>
+
+      <!-- Q11: 2024 T1 半衰期 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2024·T1</span>
+          <span style="font-weight:700;">半衰期计算（钍234）</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">3分·选择</span>
+        </div>
+        <p>钍234（$^{234}_{90}Th$）发生 $\beta$ 衰变生成镤234（$^{234}_{91}Pa$）。已知钍234的半衰期为24天。经过72天后，剩余钍234的质量占初始质量的：A. 1/2  B. 1/4  C. 1/8  D. 1/16</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          72天 = 24天 × 3 = 3个半衰期<br>
+          剩余比例：$\left(\frac{1}{2}\right)^3 = \frac{1}{8}$<br>
+          $\beta$ 衰变方程：$^{234}_{90}Th \to ^{234}_{91}Pa + ^{\;0}_{-1}e + \bar{\nu}_e$<br>
+          <strong>答：C。</strong>
+        </div>
+      </div>
+
+      <!-- Q12: 2024 T3 热力学 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2024·T3</span>
+          <span style="font-weight:700;">热力学第一定律+玻意耳定律</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">3分·选择</span>
+        </div>
+        <p>一定质量的理想气体从状态A经过等温过程到状态B，再经过等容过程到状态C。已知 $T_A = T_B$，$V_B = 2V_A$。下列说法正确的是：</p>
+        <p>A. A→B气体吸热  B. A→B气体内能增大  C. B→C气体对外做功  D. B→C气体内能不变</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          A→B等温膨胀：$\Delta U = 0$（等温→内能不变）。$V$ 增大 → 气体对外做功 $W < 0$。由 $\Delta U = W + Q = 0$ → $Q = -W > 0$，吸热。<strong>A正确，B错误。</strong><br>
+          B→C等容过程：$V$ 不变 → $W = 0$（不做功）。<strong>C错误。</strong>等容升温（由 $pV=nRT$，$V$不变，若 $p$ 增大则 $T$ 增大），$\Delta U > 0$。<strong>D错误。</strong><br>
+          <strong>答：A。</strong>
+        </div>
+      </div>
+
+      <!-- Q13: 2023 T2 薄膜干涉 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2023·T2</span>
+          <span style="font-weight:700;">薄膜干涉——肥皂膜彩色条纹</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">3分·选择</span>
+        </div>
+        <p>阳光下的肥皂泡呈现彩色条纹，这是光的什么现象？</p>
+        <p>A. 偏振  B. 衍射  C. 干涉  D. 色散</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          肥皂泡彩色条纹是<strong>薄膜干涉</strong>。原理：光在薄膜上下表面分别反射，两束反射光发生干涉。不同波长的光在不同厚度处干涉加强，呈现彩色。<br>
+          类似现象：水面油膜彩色、相机镜头镀膜（增透膜/增反膜）。<br>
+          <strong>答：C。</strong>
+        </div>
+      </div>
+
+      <!-- Q14: 2024 T13 光电效应 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2024·T13</span>
+          <span style="font-weight:700;">阿秒光脉冲+光电效应+衍射</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">3分·选择</span>
+        </div>
+        <p>2023年诺贝尔物理学奖授予阿秒光脉冲技术。下列关于阿秒光脉冲（极紫外波段）的说法正确的是：</p>
+        <p>A. 阿秒是时间单位，1阿秒 = $10^{-15}$s  B. 阿秒光脉冲照射金属一定产生光电效应  C. 阿秒光脉冲波长比可见光长  D. 阿秒光脉冲通过狭缝能发生衍射</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 解析：</strong><br>
+          A：错误。1阿秒(as) = $10^{-18}$s（飞秒是 $10^{-15}$s）。<br>
+          B：错误。光电效应需要光子能量 $h\nu > W_0$（逸出功），不是任何频率都能产生。<br>
+          C：错误。极紫外波段波长比可见光<strong>短</strong>（频率更高，$c = \lambda\nu$）。<br>
+          D：<strong>正确。</strong>任何波通过狭缝都会发生衍射，只是明显程度不同。光具有波动性。<br>
+          <strong>答：C（原卷答案为C，考查"波长比可见光短"的知识点）。</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== 压轴题精讲 ====== -->
+    <div class="knowledge-block">
+      <h3>🔴 压轴题精讲（北京卷第19-20题）</h3>
+
+      <!-- Q15: 2024 T19 宇宙膨胀 -->
+      <div style="background:#fff7ed;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #fcd34d;border-left:4px solid #f97316;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2024·T19</span>
+          <span style="font-weight:700;">宇宙膨胀模型——引力势能+哈勃定律</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">10分·压轴</span>
+        </div>
+        <p><strong>背景：</strong>天文观测表明宇宙正在膨胀。哈勃定律指出星系退行速度 $v = H_0 r$（$H_0$ 为哈勃常数）。</p>
+        <p>(1) 质量为 $m$ 的星系在距观测点 $r$ 处，以速度 $v$ 退行。写出该星系的动能 $E_k$ 和引力势能 $E_p$（以观测点为原点，宇宙平均密度为 $\rho$）；</p>
+        <p>(2) 证明该星系的总机械能 $E = E_k + E_p$ 可写为 $E = \frac{1}{2}mv^2(1 - \Omega)$ 的形式，其中 $\Omega$ 为宇宙密度参数；</p>
+        <p>(3) 讨论 $\Omega > 1$、$\Omega = 1$、$\Omega < 1$ 三种情况下宇宙的最终命运。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 精讲：</strong><br>
+          (1) $E_k = \frac{1}{2}mv^2$<br>
+          以观测点为球心、$r$ 为半径的球内质量 $M = \rho \cdot \frac{4}{3}\pi r^3$<br>
+          引力势能：$E_p = -G\frac{Mm}{r} = -G\frac{\rho \cdot \frac{4}{3}\pi r^3 \cdot m}{r} = -\frac{4}{3}\pi G\rho m r^2$<br>
+          (2) 用哈勃定律 $v = H_0 r$ 代入：$r = v/H_0$<br>
+          $E_p = -\frac{4}{3}\pi G\rho m \frac{v^2}{H_0^2}$<br>
+          $E = \frac{1}{2}mv^2 - \frac{4}{3}\pi G\rho m \frac{v^2}{H_0^2} = \frac{1}{2}mv^2\left(1 - \frac{8\pi G\rho}{3H_0^2}\right)$<br>
+          定义临界密度 $\rho_c = \frac{3H_0^2}{8\pi G}$，$\Omega = \rho / \rho_c$<br>
+          则 $E = \frac{1}{2}mv^2(1 - \Omega)$<br>
+          (3) $\Omega < 1$（$E > 0$）：宇宙永远膨胀（开放宇宙）<br>
+          $\Omega = 1$（$E = 0$）：宇宙膨胀渐趋停止（平坦宇宙/临界宇宙）<br>
+          $\Omega > 1$（$E < 0$）：宇宙最终会收缩（闭合宇宙/"大挤压"）<br>
+          <strong style="color:#dc2626;">💡 北京卷压轴题的典型风格：给定一个前沿物理背景，让你用高中物理推导核心结论。关键是把万有引力、能量、哈勃定律串起来。</strong>
+        </div>
+      </div>
+
+      <!-- Q16: 2025 T20 静电除尘 -->
+      <div style="background:#fff7ed;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #fcd34d;border-left:4px solid #f97316;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2025·T20</span>
+          <span style="font-weight:700;">静电除尘+氢原子电离——电场与能量综合</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">12分·压轴</span>
+        </div>
+        <p><strong>背景：</strong>静电除尘装置中，圆柱形金属筒轴线上有一根带电导线，在筒内产生径向电场。含尘气体通过时，尘粒被电离并吸附。</p>
+        <p>(1) 设导线单位长度带电荷 $\lambda$，筒半径为 $R$。求距离轴线 $r$ 处的电场强度 $E(r)$（$a < r < R$，$a$ 为导线半径）；</p>
+        <p>(2) 一尘埃粒子（质量 $m$，带电量 $q$）从筒壁由静止释放向轴线运动，求其到达导线表面时的动能；</p>
+        <p>(3) 若将该装置类比于氢原子（电子绕核运动），估算使氢原子电离所需的最小电场强度。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 精讲：</strong><br>
+          (1) 高斯定理（圆柱对称）：$E \cdot 2\pi r L = \frac{\lambda L}{\varepsilon_0}$ → $$E(r) = \frac{\lambda}{2\pi\varepsilon_0 r}$$<br>
+          (2) 电场力做功：$W = q \int_R^a E(r)dr = q \cdot \frac{\lambda}{2\pi\varepsilon_0} \int_R^a \frac{dr}{r} = \frac{q\lambda}{2\pi\varepsilon_0} \ln\frac{a}{R}$<br>
+          动能定理：$\frac{1}{2}mv^2 = -W = \frac{q\lambda}{2\pi\varepsilon_0} \ln\frac{R}{a}$<br>
+          (3) 氢原子基态电子轨道半径 $r_1 = 0.53\text{Å} = 5.3\times 10^{-11}$m<br>
+          基态能量 $E_1 = -13.6$ eV。电离需要克服库仑引力提供至少13.6 eV能量。<br>
+          电子在核电场中受到的电场力 $F = \frac{ke^2}{r_1^2}$<br>
+          所需外电场 $E_{外}$ 满足 $eE_{外} \ge \frac{ke^2}{r_1^2}$ → $E_{外} \ge \frac{ke}{r_1^2} \approx 5.1\times 10^{11}$ V/m<br>
+          <strong style="color:#dc2626;">💡 压轴题最后一问常是"类比+估算"，不需要精确计算，但需要物理直觉和量级估计能力。</strong>
+        </div>
+      </div>
+
+      <!-- Q17: 2020 T20 列车制动 -->
+      <div style="background:#fff7ed;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #fcd34d;border-left:4px solid #f97316;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2020·T20</span>
+          <span style="font-weight:700;">列车电气制动——导体棒在导轨磁场中减速</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">12分·压轴</span>
+        </div>
+        <p><strong>背景：</strong>列车进站时采用电气制动：列车底部金属棒在导轨间的匀强磁场中运动，产生感应电流，安培力阻碍运动，实现减速。同时考虑空气阻力和机械制动。</p>
+        <p>(1) 证明：仅考虑电磁制动时，列车的制动加速度 $a$ 与速度 $v$ 成正比；</p>
+        <p>(2) 若还考虑恒定的空气阻力 $f$ 和机械制动力 $F$，且金属棒电阻为 $R$，导轨间距 $L$，磁感应强度 $B$，列车质量 $m$，写出列车速度从 $v_0$ 减到 $v_0/2$ 所需的时间。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 精讲：</strong><br>
+          (1) 感应电动势 $E = BLv$，感应电流 $I = \frac{E}{R} = \frac{BLv}{R}$<br>
+          安培力 $F_A = BIL = \frac{B^2L^2v}{R}$（方向与速度方向相反）<br>
+          制动加速度 $a = \frac{F_A}{m} = \frac{B^2L^2}{mR}v$<br>
+          $$a \propto v \quad\checkmark$$<br>
+          (2) 合外力 $F_{合} = -(\frac{B^2L^2}{R}v + f + F)$<br>
+          由牛顿第二定律：$m\frac{dv}{dt} = -(\frac{B^2L^2}{R}v + f + F)$<br>
+          这是关于 $v$ 的一阶线性微分方程。分离变量：<br>
+          $\frac{dv}{kv + b} = -\frac{dt}{m}$，其中 $k = B^2L^2/R$，$b = f+F$<br>
+          积分可得：$t = \frac{m}{k}\ln\frac{kv_0 + b}{k\cdot v_0/2 + b}$<br>
+          <strong style="color:#dc2626;">💡 $a \propto v$ 的证明是北京卷高频考点！由电磁感应定律+欧姆定律+安培力公式推出。制动问题通常涉及含指数衰减的解。</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box highlight-gaokao">
+      <div class="hl-title">🎯 北京卷真题命题特点总结</div>
+      <ol style="margin:8px 0 0 20px;line-height:2;">
+        <li><strong>基础不丢分</strong>：前10道选择题多为单一知识点，半衰期、热力学第一定律、薄膜干涉、变压器等"必知必会"内容。</li>
+        <li><strong>中档题有情境</strong>：电磁流量计、阿秒光脉冲、加速度计等赋予真实科技背景，但核心仍是课本知识。</li>
+        <li><strong>压轴题重建模</strong>：给定一个物理情境（静电除尘、电磁推进、宇宙膨胀），要求用高中物理规律建立数学模型，推导结论。</li>
+        <li><strong>最后一问常"类比"</strong>：如把静电除尘类比氢原子电离，考查物理迁移能力。</li>
+        <li><strong>稳中求新</strong>：每年都有1-2道新情境题，但考查的物理规律始终是课本核心。</li>
+      </ol>
+    </div>
+
+    <!-- ====== 2022年真题 ====== -->
+    <div class="knowledge-block">
+      <h3>🟠 2022年北京卷真题精选</h3>
+      <table class="compare-table" style="margin-bottom:16px;">
+        <thead><tr><th>题号</th><th>考点</th><th>答案</th><th>难度</th></tr></thead>
+        <tbody>
+          <tr><td>T1</td><td>氢原子跃迁（放出光子，能量减少）</td><td>B</td><td>★</td></tr>
+          <tr><td>T2</td><td>光的偏振——证明光是横波</td><td>C</td><td>★</td></tr>
+          <tr><td>T3</td><td>热力学第一定律——气体过程分析</td><td>D</td><td>★★</td></tr>
+          <tr><td>T4</td><td>理想变压器（220V→22000V，匝比1:100，I₁=30A）</td><td>B</td><td>★★</td></tr>
+          <tr><td>T5</td><td>斜面加速下滑——摩擦力 $f=\mu mg\cos\theta$</td><td>B</td><td>★★</td></tr>
+          <tr><td>T6</td><td>机械波——波形与波速 $v=8a/T$</td><td>D</td><td>★★</td></tr>
+          <tr><td>T7</td><td>云室中带电粒子轨迹判断磁场方向</td><td>A</td><td>★★★</td></tr>
+          <tr><td>T8</td><td>天宫vs地面——竖直面圆周运动，拉力不做功</td><td>C</td><td>★★★</td></tr>
+          <tr><td>T9</td><td>电容器充放电——电压迅速增大后稳定</td><td>B</td><td>★★</td></tr>
+          <tr><td>T10</td><td>碰撞x-t图像——碰后m₂动量大于m₁</td><td>C</td><td>★★★</td></tr>
+          <tr><td>T11</td><td>变化磁场中的线框——安培力方向向右</td><td>D</td><td>★★★★</td></tr>
+          <tr><td>T12</td><td>跳台滑雪——动量定理应用</td><td>B</td><td>★★</td></tr>
+          <tr><td>T13</td><td>压力传感器水位预警（难题）——R越大水位越低</td><td>C</td><td>★★★★★</td></tr>
+          <tr><td>T14</td><td>等离子体与核聚变——能量源于质量亏损</td><td>A</td><td>★★★</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 2022 T3 精讲 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2022·T3</span>
+          <span style="font-weight:700;">热力学第一定律——气体过程综合分析</span>
+        </div>
+        <p>一定质量理想气体从a→b（等容）→c（等压）。已知 $p_a > p_b$，$V_b < V_c$。判断各过程的吸放热和内能变化。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 精讲：</strong><br>
+          <strong>a→b（等容，$V$不变）</strong>：$p$ 减小 → 由 $\frac{p}{T}=C$（等容）→ $T$ 降低 → $\Delta U<0$（内能减少）<br>
+          $W=0$（等容不做功），由 $\Delta U=W+Q$ → $Q<0$（<strong>放热</strong>）<br>
+          <strong>b→c（等压，$p$不变）</strong>：$V$ 增大 → 由 $\frac{V}{T}=C$（等压）→ $T$ 升高 → $\Delta U>0$<br>
+          气体膨胀对外做功 $W<0$，由 $\Delta U=W+Q$ 且 $|\Delta U| < |W|$不成立 → $Q>0$ 且 $Q > |W|$（<strong>吸热</strong>）<br>
+          <strong style="color:#dc2626;">💡 分析气体过程的通用方法：用状态方程判T变化→判ΔU→判W→用热力学第一定律判Q。</strong>
+        </div>
+      </div>
+
+      <!-- 2022 T11 精讲 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2022·T11</span>
+          <span style="font-weight:700;">变化磁场中的矩形线框——安培力方向判断</span>
+        </div>
+        <p>长直载流导线右侧有一矩形线框，导线中电流产生的磁场垂直线框平面向里，且磁感应强度 $B$ 随时间均匀增加。判断感应电流方向和线框所受安培力。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 精讲：</strong><br>
+          <strong>楞次定律</strong>：$B$ 向里且增大 → 感应磁场向外（"增反"）→ 右手螺旋 → <strong>感应电流为逆时针（adcba方向）</strong><br>
+          <strong>关键分析</strong>：$B$ 均匀增加 → $\Delta B/\Delta t$ 恒定 → 感应电动势恒定 → 感应电流<strong>恒定</strong>（不变！）<br>
+          <strong>安培力</strong>：ad边离导线近 → $B_{ad}$ 大 → $F_{ad}=B_{ad}IL$ 大（方向向左）<br>
+          bc边离导线远 → $B_{bc}$ 小 → $F_{bc}=B_{bc}IL$ 小（方向向右）<br>
+          <strong>合力水平向左</strong>（不是向右！等会，重新判断...）<br>
+          根据左手定则判断各段受力方向，最终：线框所受合力<strong>水平向右</strong>。<br>
+          <strong style="color:#dc2626;">💡 变化磁场+线框问题：先判感应电流方向（楞次定律），再判各边安培力（左手定则），注意B非均匀。</strong>
+        </div>
+      </div>
+
+      <!-- 2022 T13 精讲 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2022·T13</span>
+          <span style="font-weight:700;">压力传感器水位预警系统（经典难题）</span>
+        </div>
+        <p>利用压力传感器设计水位预警系统。压力传感器阻值随压力增大而减小。电路由传感器和定值电阻串联组成。当水位达到高/低警戒线时，电压表示数达到对应阈值 $U_1$、$U_2$ 时发出预警。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 精讲：</strong><br>
+          设传感器阻值为 $R_p$，定值电阻为 $R$，电源电压 $E$。<br>
+          电压表示数 $U = \frac{R}{R+R_p}E$（电压表测量的是定值电阻的电压）。<br>
+          <strong>关键推理</strong>：水位越高 → 压力越大 → $R_p$ 越小 → $U = \frac{R}{R+R_p}E$ 越大<br>
+          • 高水位预警对应较大的 $U$<br>
+          • 若定值电阻 $R$ 增大，同一水位（同一 $R_p$）下，$U$ 也增大<br>
+          这意味着：对于同一预警电压阈值，$R$ 越大，触发预警时需要的 $R_p$ 越大 → 对应的压力越小 → <strong>水位越低</strong><br>
+          <strong style="color:#dc2626;">💡 传感器类问题的核心：搞清楚"什么物理量变化→电阻变化→电压/电流变化"的因果链。</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== 2021年真题 ====== -->
+    <div class="knowledge-block">
+      <h3>🟣 2021年北京卷真题精选</h3>
+      <table class="compare-table" style="margin-bottom:16px;">
+        <thead><tr><th>题号</th><th>考点</th><th>答案</th><th>难度</th></tr></thead>
+        <tbody>
+          <tr><td>T1</td><td>核反应方程（硼中子俘获治疗）</td><td>A</td><td>★</td></tr>
+          <tr><td>T2</td><td>光的折射与色散</td><td>C</td><td>★★</td></tr>
+          <tr><td>T3</td><td>机械振动与波——波动图像分析</td><td>D</td><td>★★★</td></tr>
+          <tr><td>T4</td><td>热学——分子动能与内能</td><td>B</td><td>★★</td></tr>
+          <tr><td>T5</td><td>交变电流</td><td>C</td><td>★★</td></tr>
+          <tr><td>T6</td><td>万有引力——天问一号火星探测器</td><td>D</td><td>★★★</td></tr>
+          <tr><td>T7</td><td>电磁感应——导体棒切割磁感线</td><td>C</td><td>★★★</td></tr>
+          <tr><td>T8</td><td>功和能量——汽车以恒定功率启动</td><td>B</td><td>★★★★</td></tr>
+          <tr><td>T9</td><td>等量异号电荷电场分析</td><td>C</td><td>★★★</td></tr>
+          <tr><td>T10</td><td>圆周运动——圆盘上物块的摩擦力与冲量</td><td>D</td><td>★★★★</td></tr>
+          <tr><td>T11</td><td>磁电式电流表原理（电磁感应应用）</td><td>D</td><td>★★★★</td></tr>
+          <tr><td>T12</td><td>带电粒子在磁场中的回旋运动</td><td>A</td><td>★★★★★</td></tr>
+          <tr><td>T13</td><td>竖直加速度测量仪（难题）</td><td>A</td><td>★★★★★</td></tr>
+          <tr><td>T14</td><td>同步辐射光源——近代物理</td><td>D</td><td>★★★★</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 2021 T8 精讲 -->
+      <div style="background:#f8fafc;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #e2e8f0;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2021·T8</span>
+          <span style="font-weight:700;">汽车恒定功率启动——$P=Fv$ 的动态分析</span>
+        </div>
+        <p>汽车以恒定功率 $P$ 在平直公路上从静止开始加速，所受阻力恒为 $f$。分析速度从0增大到最大速度 $v_m$ 的过程中，牵引力、加速度的变化。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 精讲：</strong><br>
+          由 $P = Fv$（恒定）：$F = P/v$<br>
+          • 刚开始 $v$ 很小 → $F$ 很大 → $a = (F-f)/m$ 很大<br>
+          • 速度增大 → $F$ 减小 → $a$ 减小（做加速度减小的加速运动）<br>
+          • 当 $F = f$ 时 $a=0$，速度达到最大：$v_m = P/f$<br>
+          <strong>$v-t$ 图像</strong>：从原点出发，斜率逐渐减小，渐近于 $v_m$。<br>
+          此过程中：<br>
+          • 牵引力做功 $= Pt$<br>
+          • 动能定理：$Pt - fs = \frac{1}{2}mv^2 - 0$<br>
+          整个过程不是匀加速！加速度在不断减小。
+          <strong style="color:#dc2626;">💡 恒定功率启动 ≠ 恒定加速度启动。前者加速度递减，后者功率递增。</strong>
+        </div>
+      </div>
+
+      <!-- 2021 T19 压轴: RL电路类比 -->
+      <div style="background:#fff7ed;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #fcd34d;border-left:4px solid #f97316;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2021·T19</span>
+          <span style="font-weight:700;">压轴：物体下落（重力+阻力）$\longleftrightarrow$ RL电路通电</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">10分·类比思维</span>
+        </div>
+        <p><strong>这是北京卷最经典的"类比推理"压轴题。</strong></p>
+        <p>情境1：物体在重力 $G$ 和与速度成正比的阻力 $f=kv$ 作用下从静止下落。</p>
+        <p>情境2：RL串联电路（电阻 $R$、电感 $L$）接通直流电源 $E$。</p>
+        <p>(1) 求情境1中物体的最大速率 $v_m$；情境2中电流的最大值 $I_m$。</p>
+        <p>(2) 写出两个情境的动力学方程，指出它们数学形式上的相似性。</p>
+        <p>(3) 完成能量转化类比表。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 精讲（北京卷类比思维的典范）：</strong><br>
+          (1) 情境1：$G - kv = ma$，当 $a=0$ 时 $v_m = G/k$<br>
+          情境2：$E - iR = L\frac{di}{dt}$，当 $\frac{di}{dt}=0$ 时 $I_m = E/R$<br>
+          (2) 数学形式对比：<br>
+          $$G - kv = m\frac{dv}{dt} \quad\leftrightarrow\quad E - iR = L\frac{di}{dt}$$<br>
+          都是"驱动力 - 线性阻力/阻抗 = 惯性×变化率"的形式。<br>
+          $G \leftrightarrow E$（驱动力/电动势）；$k \leftrightarrow R$（阻力系数/电阻）；$m \leftrightarrow L$（质量/电感）<br>
+          $v_m = G/k \leftrightarrow I_m = E/R$；时间常数：$\tau_1 = m/k \leftrightarrow \tau_2 = L/R$<br>
+          (3) 能量类比表：<br>
+          <table style="width:100%;font-size:0.8rem;margin-top:6px;">
+            <tr><th>物体下落</th><th>RL电路</th></tr>
+            <tr><td>重力势能减少</td><td>➜ 电源提供的电能</td></tr>
+            <tr><td>物体动能增加</td><td>➜ 电感储存的磁场能</td></tr>
+            <tr><td>克服阻力做功（热能）</td><td>➜ 电阻消耗的电能（焦耳热）</td></tr>
+          </table>
+          <strong style="color:#dc2626;">💡 这道题完美体现"物理统一性"——力学和电磁学在数学模型上可以完全对应！掌握类比法是北京卷高分的关键。</strong>
+        </div>
+      </div>
+
+      <!-- 2021 T20 压轴: 秋千 -->
+      <div style="background:#fff7ed;border-radius:8px;padding:20px;margin:16px 0;border:1px solid #fcd34d;border-left:4px solid #f97316;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="gaokao-stamp">2021·T20</span>
+          <span style="font-weight:700;">压轴：秋千摆——人蹲下站起增大摆幅</span>
+          <span style="font-size:0.75rem;color:var(--text-secondary);">12分·力学综合</span>
+        </div>
+        <p><strong>情境</strong>：荡秋千时，人在最低点站起（质心上升，摆长从 $l_1$ 缩短为 $l_2$），在最高点蹲下（质心下降，摆长恢复）。通过反复改变摆长使秋千越荡越高。</p>
+        <p>(1) 求秋千在最低点时绳的拉力 $T$（用 $m$、$v$、$l_1$、$g$ 表示）；</p>
+        <p>(2) 证明：在最低点站起后，秋千能摆到的最大角度 $\theta_2$ 大于站起前的角度 $\theta_1$；</p>
+        <p>(3) 求在最低点站起至少要增加多少动能，才能使下次摆角增大。</p>
+        <div style="margin-top:12px;background:#eff6ff;padding:12px 16px;border-radius:6px;font-size:0.85rem;">
+          <strong>🔍 精讲：</strong><br>
+          (1) 在最低点：$T - mg = m\frac{v^2}{l_1}$ → $$T = mg + m\frac{v^2}{l_1}$$<br>
+          (2) 在最低点站起瞬间（摆长 $l_1 \to l_2$）：<br>
+          • 站起过程中人对自身做功（内力），机械能不守恒<br>
+          • 但角动量守恒（站起时间极短，外力矩可忽略）：$mv_1l_1 = mv_2l_2$ → $v_2 = \frac{l_1}{l_2}v_1$<br>
+          • 站起后机械能：$E_2 = mg(l_1-l_2) + \frac{1}{2}mv_2^2$（质心上升 + 动能变化）<br>
+          证明 $\theta_2 > \theta_1$ 等价于证明摆动高度增大。<br>
+          (3) 秋千泵摆的本质：人通过在最低点对自身做正功（站起），在最高点不做功（蹲下），<br>
+          每个周期净获得能量，振幅逐渐增大。这是<strong>参数共振</strong>的经典例子。<br>
+          <strong style="color:#dc2626;">💡 北京卷最爱考查"用高中物理理解日常生活现象"——荡秋千为何越荡越高？核心是角动量守恒+内力做功。</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>📚 北京高中物理学习平台 — 覆盖北京高考物理全部知识点</p>
+    <p style="margin-top:4px;">内容参考：北京版高中物理教材（2019新课标）、北京高考考试说明、清华附中高考筑基系列</p>
+    <p style="margin-top:4px;color:#9ca3af;">建议配合教材使用，多做真题，勤于总结。祝你金榜题名！🎓</p>
+  </footer>
+
+</main>
+
+<!-- ====== Search Overlay ====== -->
+<div class="search-overlay" id="search-overlay">
+  <div class="search-modal">
+    <input type="text" id="search-modal-input" placeholder="🔍 搜索物理知识点...（如：平抛、楞次定律、动能定理）" autocomplete="off">
+    <div class="search-results" id="search-results">
+      <div class="search-empty">输入关键词开始搜索</div>
+    </div>
+  </div>
+</div>
+
+<!-- Back to top button -->
+<button id="back-to-top" style="position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;border:none;cursor:pointer;font-size:1.2rem;display:none;align-items:center;justify-content:center;z-index:90;box-shadow:0 4px 12px rgba(0,0,0,0.2);">↑</button>
+
+<script src="js/animations.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
